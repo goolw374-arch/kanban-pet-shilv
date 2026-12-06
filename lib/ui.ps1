@@ -978,7 +978,10 @@ function On-Compose-Done {
 }
 if ($SelfTest) {
   $ok = Invoke-CareSelfTest
-  if ($ok) { exit 0 } else { exit 1 }
+  # Environment.Exit：普通 exit 在 dot-source 的脚本里不会结束宿主进程，脚本会继续
+  # 把桌宠跑起来，命令行自检看起来像卡住。先刷 stdout，避免管道输出被吞。
+  try { [Console]::Out.Flush() } catch { }
+  [Environment]::Exit([int](1 - [int]$ok))
 }
 Load-Garden
 $script:SaveTimer = New-Object System.Windows.Threading.DispatcherTimer
