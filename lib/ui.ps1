@@ -1022,6 +1022,7 @@ $waterBtn.Add_Click({ Water-Flower })
 $fertBtn.Add_Click({ Fertilize-Flower })
 $switchBtn.Add_Click({ Next-Flower })
 $yardBtn.Add_Click({ Open-Yard })
+if ($birdBtn) { $birdBtn.Add_Click({ Toggle-BirdWalk }) }
 $quitBtn.Add_Click({ $script:Window.Close() })
 function Update-MenuPlacement {
   $w = [System.Windows.SystemParameters]::WorkArea
@@ -1147,6 +1148,10 @@ $miBind = New-Object System.Windows.Controls.MenuItem
 $miBind.Header = "绑定网页里的花"
 $miBind.Add_Click({ Bind-WebFlower })
 $menu.Items.Add($miBind) | Out-Null
+$miBird = New-Object System.Windows.Controls.MenuItem
+$miBird.Header = "遛鸟（提笼遛弯）"
+$miBird.Add_Click({ Toggle-BirdWalk })
+$menu.Items.Add($miBird) | Out-Null
 $mi3 = New-Object System.Windows.Controls.MenuItem
 $mi3.Header = "回到右下角"
 $mi3.Add_Click({

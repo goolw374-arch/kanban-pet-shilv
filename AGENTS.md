@@ -53,12 +53,15 @@ powershell -NoProfile -STA -ExecutionPolicy Bypass -File bridge-selftest.ps1    
 | `lib/bridge-shim.js` | 注入网页的 localStorage 劫持脚本（同步 XHR + 2s 轮询） |
 | `导入旧数据.html` | 迁移向导（也可由服务 `/import` 提供） |
 | `bridge-selftest.ps1` | 互通自检（14 项，用临时目录和端口 17960） |
+| `lib/bird.ps1` | 遛鸟：提笼动画、文曲星（知乎答案→五声音阶 WAV）、脚步/啾鸣等小声音 |
+| `assets-bird/` | `cage-1.png`/`cage-2.png` 鸟笼两帧、`zhihu-answers.json` 知乎答案（示例，可替换） |
 | `_parse.ps1` `_find_pet.ps1` `_shot_pet.ps1` `_click_pet.ps1` `_uia_click.ps1` | 测试辅助 |
 
 ## 当前行为
 
 - 130×170 DIP（设计层 260×340 + Viewbox 0.5）；拖草帽移动，位置记忆。
-- 六按钮：🎵 听花、💧 浇水、🌱 施肥、↻ 换花、🏡 院子、× 退出。
+- 八按钮：🎵 听花、💧 浇水、🌱 施肥、↻ 换花、🏡 院子、🐦 遛鸟、⚙ 设置、× 退出。
+- 遛鸟：点 🐦（或菜单「遛鸟（提笼遛弯）」）提笼出门沿任务栏遛弯，笼子随步子摆 11°、图标两帧小鸟活动；再次点/再点菜单收起。开场气泡会说文曲星挑了哪篇知乎答案，并用五声音阶把它哼成旋律（`lib/bird.ps1` 合成 WAV 后 `SoundPlayer` 播放，不联网）。网页 `yhw_birds` 里有鸟时，气泡会用「带着<鸟名>出门遛弯」。
 - 每日：水 5 次只润泽、肥 1 次 +2、听花 +1；满 6 分开花 6 瓣。
 - 浇水走四层 rig + 两段 IK；AI 帧不调用；施肥/换花不跳；听花有音符+跳。
 - 待机呼吸+眨眼；自由走动 6 帧循环、按方向翻转。

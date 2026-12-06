@@ -166,15 +166,15 @@ $posFile = Join-Path $stateDir "position.txt"
 
 
 
-      <Setter Property="Width" Value="30"/>
+      <Setter Property="Width" Value="28"/>
 
 
 
-      <Setter Property="Height" Value="30"/>
+      <Setter Property="Height" Value="28"/>
 
 
 
-      <Setter Property="Margin" Value="0,0,0,3"/>
+      <Setter Property="Margin" Value="0,0,0,2"/>
 
 
 
@@ -616,6 +616,14 @@ $posFile = Join-Path $stateDir "position.txt"
 
 
 
+    <Canvas x:Name="BirdLayer" IsHitTestVisible="False" Visibility="Collapsed">
+      <Image x:Name="BirdCage" Width="54" Height="68" Canvas.Left="220" Canvas.Top="226" Stretch="Uniform">
+        <Image.RenderTransform>
+          <RotateTransform x:Name="BirdSwing" CenterX="27" CenterY="4" Angle="0"/>
+        </Image.RenderTransform>
+      </Image>
+    </Canvas>
+
     <Canvas x:Name="FxLayer" IsHitTestVisible="False"/>
 
 
@@ -632,7 +640,7 @@ $posFile = Join-Path $stateDir "position.txt"
 
 
 
-                Margin="0,104,0,0" Opacity="1" ToolTipService.IsEnabled="True">
+                Margin="0,96,0,0" Opacity="1" ToolTipService.IsEnabled="True">
 
 
 
@@ -653,6 +661,11 @@ $posFile = Join-Path $stateDir "position.txt"
 
 
       <Button x:Name="YardBtn" Content="🏡" Style="{StaticResource ToolBtn}" ToolTip="打开院子"/>
+
+
+
+
+      <Button x:Name="BirdBtn" Content="🐦" Style="{StaticResource ToolBtn}" ToolTip="遛鸟（提笼遛弯）"/>
 
 
 
@@ -1677,6 +1690,10 @@ $switchBtn = $window.FindName("SwitchBtn")
 
 
 $yardBtn = $window.FindName("YardBtn")
+$birdBtn = $window.FindName("BirdBtn")
+$script:BirdLayer = $window.FindName("BirdLayer")
+$script:BirdCage = $window.FindName("BirdCage")
+$script:BirdSwing = $window.FindName("BirdSwing")
 
 
 
@@ -2182,6 +2199,8 @@ $script:WarpAngle = 0.0
 
 $script:NoBridge = [bool]$NoBridge
 
+. "$root\lib\bird.ps1"
+
 
 
 
@@ -2431,6 +2450,8 @@ $script:BootBridge.Interval = [TimeSpan]::FromMilliseconds(900)
 $script:BootBridge.Add_Tick({
   $script:BootBridge.Stop()
   try { Start-Bridge } catch { try { Write-BridgeLog ('Start-Bridge 异常: ' + $_.Exception.Message) } catch { } }
+  try { Initialize-Bird } catch { try { Write-BridgeLog ('Initialize-Bird 异常: ' + $_.Exception.Message) } catch { } }
+  try { Play-BirdHello } catch { }
 })
 $script:BootBridge.Start()
 
