@@ -241,6 +241,7 @@ function Reset-Composition {
   $script:StaffCanvas.Children.Clear()
   $script:FlowerCanvas.Children.Clear()
   $script:ComposeCard.Visibility = [System.Windows.Visibility]::Collapsed
+  Set-CardTextMode
   $script:ComposeHint.Text = "点看山加音"
   Show-Bubble "重来一句：连续点我。" 2600
 }
@@ -268,12 +269,9 @@ function Add-ComposeNote([double]$hold) {
   if ($gap -lt 180) { $dur = 0.18 }
   elseif ($gap -lt 420) { $dur = 0.30 }
   $script:Notes += [pscustomobject]@{ Index = $idx; Dur = $dur }
-  if ($script:StaffCanvas) { $script:StaffCanvas.Visibility = [System.Windows.Visibility]::Collapsed }
   $script:ComposeCard.Visibility = [System.Windows.Visibility]::Visible
-  if ($script:StaffCanvas) {
-    $script:StaffCanvas.Background = New-PetBrush "#FFFDF7"
-    $script:StaffCanvas.Visibility = [System.Windows.Visibility]::Visible
-  }
+  if ($script:StaffCanvas) { $script:StaffCanvas.Background = New-PetBrush "#FFFDF7" }
+  Set-CardStaffMode
   $script:BubbleHost.Visibility = [System.Windows.Visibility]::Collapsed
   $script:ComposeHint.Text = "点看山加音 · 停一下开花"
   Play-Note $idx
@@ -386,6 +384,20 @@ function Save-Pos {
 # route2 rig: IK / stream / splash live in lib/rig.ps1.
 . "$root\lib\state.ps1"
 . "$root\lib\rig.ps1"
+function Set-CardTextMode {
+  # 花卡默认形态：三行文字 + 右侧花。五线谱只在作曲时出现，平时藏起来。
+  if ($script:StaffCanvas) { $script:StaffCanvas.Visibility = [System.Windows.Visibility]::Collapsed }
+  foreach ($el in @($script:FlowerName, $script:FlowerPoem, $script:FlowerWater)) {
+    if ($el) { $el.Visibility = [System.Windows.Visibility]::Visible }
+  }
+}
+function Set-CardStaffMode {
+  # 作曲形态：左侧整块让给五线谱，文字先收起来，避免谱线和字叠在一起
+  if ($script:StaffCanvas) { $script:StaffCanvas.Visibility = [System.Windows.Visibility]::Visible }
+  foreach ($el in @($script:FlowerName, $script:FlowerPoem, $script:FlowerWater)) {
+    if ($el) { $el.Visibility = [System.Windows.Visibility]::Collapsed }
+  }
+}
 function Show-Flower {
   $f = $script:Flowers[$script:FlowerIndex]
   $c = Get-Care $f
@@ -410,6 +422,7 @@ function Show-Flower {
   }
   $script:ComposeHint.Text = $hint
   $script:ComposeCard.Visibility = [System.Windows.Visibility]::Visible
+  Set-CardTextMode
   Draw-Flower-Art
   Draw-GroundPot
   if ($script:AnimState -eq 'idle') { Start-IdleAnimations }
