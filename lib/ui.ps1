@@ -307,11 +307,15 @@ $script:MelodyTimer.Add_Tick({
 function Open-Yard {
   try {
     $candidates = @()
-    if ($env:ProgramFiles) { $candidates += (Join-Path $env:ProgramFiles 'Microsoft\Edge\Application\msedge.exe') }
-    if (${env:ProgramFiles(x86)}) { $candidates += (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe') }
+    # Chrome 优先（用户指定：院子/网页用 Chrome 打开）
     if ($env:ProgramFiles) { $candidates += (Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe') }
     if (${env:ProgramFiles(x86)}) { $candidates += (Join-Path ${env:ProgramFiles(x86)} 'Google\Chrome\Application\chrome.exe') }
+    if ($env:LOCALAPPDATA) { $candidates += (Join-Path $env:LOCALAPPDATA 'Google\Chrome\Application\chrome.exe') }
+    # 没装 Chrome 才退回 Edge
+    if ($env:ProgramFiles) { $candidates += (Join-Path $env:ProgramFiles 'Microsoft\Edge\Application\msedge.exe') }
+    if (${env:ProgramFiles(x86)}) { $candidates += (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe') }
     $browser = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    try { Write-BridgeLog ("open-yard browser=" + $browser + " cand=" + ($candidates -join ";")) } catch { }
     $bridgeUrl = Get-BridgeYardUrl
     if ($bridgeUrl) {
       if ($browser) { Start-Process -FilePath $browser -ArgumentList @($bridgeUrl) } else { Start-Process -FilePath $bridgeUrl }
