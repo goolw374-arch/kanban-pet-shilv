@@ -508,35 +508,52 @@ $posFile = Join-Path $stateDir "position.txt"
       <Canvas x:Name="EyeLayer" Width="240" Height="240" IsHitTestVisible="False" Visibility="Collapsed">
 
 
+        <Ellipse x:Name="EyeSclera" Width="18" Height="16" Canvas.Left="108.5" Canvas.Top="48.2">
+          <Ellipse.Fill>
+            <RadialGradientBrush GradientOrigin="0.40,0.32" Center="0.45,0.38" RadiusX="0.62" RadiusY="0.62">
+              <GradientStop Color="#F4F7FA" Offset="0.0"/>
+              <GradientStop Color="#DBE1E8" Offset="0.55"/>
+              <GradientStop Color="#C6CFD9" Offset="1.0"/>
+            </RadialGradientBrush>
+          </Ellipse.Fill>
+          <Ellipse.Effect>
+            <DropShadowEffect BlurRadius="2.0" ShadowDepth="0.7" Direction="270" Opacity="0.24" Color="#2A2723"/>
+          </Ellipse.Effect>
+        </Ellipse>
 
-        <Ellipse x:Name="EyeSclera" Width="10.5" Height="9.8" Fill="#D1C9C3" Canvas.Left="112.8" Canvas.Top="51.8"/>
+
+        <Canvas x:Name="EyePupilGroup" Width="18" Height="16" Canvas.Left="108.5" Canvas.Top="48.2">
 
 
-
-        <Ellipse x:Name="EyePupil" Width="8.6" Height="8.6" Fill="#1E1D1B" Canvas.Left="113.8" Canvas.Top="52.4">
-
-
-
-          <Ellipse.RenderTransform>
-
+          <Canvas.RenderTransform>
 
 
             <TranslateTransform x:Name="EyePupilTrans" X="0" Y="0"/>
 
 
-
-          </Ellipse.RenderTransform>
-
+          </Canvas.RenderTransform>
 
 
-        </Ellipse>
+          <Ellipse x:Name="EyePupil" Width="11" Height="11" Canvas.Left="4.9" Canvas.Top="3.4">
+            <Ellipse.Fill>
+              <RadialGradientBrush GradientOrigin="0.62,0.30" Center="0.60,0.35" RadiusX="0.55" RadiusY="0.55">
+                <GradientStop Color="#33312D" Offset="0.0"/>
+                <GradientStop Color="#1B1A18" Offset="1.0"/>
+              </RadialGradientBrush>
+            </Ellipse.Fill>
+          </Ellipse>
 
+
+          <Ellipse Width="3" Height="3" Fill="#FFFFFF" Canvas.Left="6.4" Canvas.Top="4.9"/>
+
+
+          <Ellipse Width="1.2" Height="1.2" Fill="#FFFFFF" Opacity="0.55" Canvas.Left="9.2" Canvas.Top="8.4"/>
+
+
+        </Canvas>
 
 
       </Canvas>
-
-
-
       <Rectangle x:Name="HatDrag" Width="158" Height="80" HorizontalAlignment="Center"
 
 
@@ -561,7 +578,7 @@ $posFile = Join-Path $stateDir "position.txt"
 
 
 
-        <Ellipse Width="11" Height="8" Fill="#F4F0E5" Canvas.Left="119" Canvas.Top="146"/>
+        <Ellipse Width="18" Height="16" Fill="#F4F0E5" Canvas.Left="114.7" Canvas.Top="142.4"/>
 
 
 
@@ -569,7 +586,7 @@ $posFile = Join-Path $stateDir "position.txt"
 
 
 
-              Data="M 117,149 Q 124,155 133,149"/>
+              Data="M 115,148 Q 124,155 133,148"/>
 
 
 
