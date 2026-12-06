@@ -1,4 +1,4 @@
-# 拾律桥 · 桌宠侧：本地服务管理 + 与网页版的数据同步（UTF-8 BOM 必须保留）
+﻿# 拾律桥 · 桌宠侧：本地服务管理 + 与网页版的数据同步（UTF-8 BOM 必须保留）
 
 $script:BridgePort = 0
 $script:BridgeProc = $null
