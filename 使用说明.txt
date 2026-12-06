@@ -1,0 +1,55 @@
+﻿看山桌宠 · 使用说明
+
+一、怎么启动
+- 双击「启动看山.vbs」（推荐，无黑框）。
+- 如果被安全软件禁用，双击 start-kanban.cmd。
+- 拖看山的草帽可以移动窗口，退出再开会记住位置。
+
+二、六个按钮（右侧从上到下）
+- 🎵 听花：放一段声音，看山开心跳一下，开一朵音符。
+- 💧 浇水：看山把水壶单独倾斜，水从壶嘴呈弧线落到脚边花盆，溅起水花和波纹，约 2 秒。
+- 🌱 施肥：看山把水壶慢慢转到花盆上方，倒一小股液肥，落点湿土，不跳。
+- ↻ 换花：旧花谢、花瓣从花头落到土面，新花从土里长出来；花盆不转、不跳。
+- 🏡 打开院子：打开本地服务托管的拾律页面（默认 http://127.0.0.1:17890/yard），网页与桌宠的数据实时互通。
+- × 退出。
+
+三、每天怎么养
+- 每朵花每天可以浇水 5 次，浇水只让花润泽，不涨成长。
+- 每天可以施肥 1 次，成长 +2。
+- 每听一次花，成长 +1。
+- 成长满 6 分就开花，6 片花瓣；没满时按 2 / 3 / 4 片显示。
+- 第二天次数自动恢复，成长和开花状态保留。
+
+四、自由走动
+- 右键看山 → 勾选「自由走动」。
+- 看山会沿着任务栏、窗口上沿走，遇到高一点的窗口会爬上去，走到边缘会掉下来。
+- 再右键取消勾选就停下，回到正常待机。
+
+五、自检（给维护者）
+- 先退出桌宠，再运行：
+  powershell -NoProfile -STA -ExecutionPolicy Bypass -File kanban-pet.ps1 -SelfTest
+- 应输出 17 行 ok:，最后 selftest_exit=0。
+
+六、分享
+- 整个文件夹复制给对方即可，至少要有 kanban-pet.ps1 + kanban.png + 启动看山.vbs。
+- 对方第一次运行如被 Windows 拦，右键文件 → 属性 → 勾「解除锁定」。
+- 脚本是未签名的，安全软件可能提示，属正常现象。
+
+## 代码结构（2026-12-05）
+- kanban-pet.ps1：UI 入口 + XAML + 事件绑定
+- lib/state.ps1：care/garden、存档、花朵绘制、-SelfTest
+- lib/rig.ps1：四层骨架、两段 IK、浇水/水柱/水花
+- route2/：分层素材与 extract_layers.py
+- walk-frames/：6 帧走路循环
+- frames-water/：AI 浇水帧（保底，默认已不调用）
+- ui-selftest.ps1：渲染 ui-selftest.png / char-selftest.png 做 UI 自检
+
+自检：powershell -NoProfile -STA -ExecutionPolicy Bypass -File kanban-pet.ps1 -SelfTest
+UI 自检：powershell -NoProfile -STA -ExecutionPolicy Bypass -File ui-selftest.ps1
+六、网页互通（2026-12-06 新增）
+- 桌宠启动时会拉起本地小服务（默认端口 17890），把网页版的存档镜像到 %APPDATA%\ShilvKanban\shilv-store.json。
+- 🏡 院子直接打开 http://127.0.0.1:17890/yard，页面的读写都走这个服务；网页里养的花、钱包、心事记录都会同步到桌宠，桌宠的浇水/施肥/听花也会写回网页。
+- 网页文件放哪：默认找桌宠目录下的 拾律-v7.8-园林.html / 拾律-v7.8-园林(2).html，其次找微信文件目录里的副本；要改路径就编辑 %APPDATA%\ShilvKanban\bridge.json 的 html 字段。
+- 第一次迁移旧网页的数据：双击桌宠目录里的 导入旧数据.html（或在浏览器打开 http://127.0.0.1:17890/import），按页面三步操作。
+- 四株花按名字对应网页的诗词花（海棠/菊/莲/兰）；右键看山 →「绑定网页里的花」可手动改。网页钱包只在花卡上显示「金 N」，桌宠自己的金币是另一套。
+- 关掉桌宠，服务随之退出，不会留后台进程。日志：%APPDATA%\ShilvKanban\bridge.log

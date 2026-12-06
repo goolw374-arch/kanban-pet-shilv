@@ -1,0 +1,11 @@
+# 自检产出
+ui-selftest.png
+char-selftest.png
+
+# 打包产物
+*.zip
+
+# 系统杂项
+Thumbs.db
+desktop.ini
+.DS_Store

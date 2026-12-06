@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>拾律 · 把旧院子搬过来</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #f6f1e7; color: #3d3a35; font: 15px/1.7 "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  .sub { color: #8a8378; margin-bottom: 24px; }
+  .card { background: #fffdf8; border: 1px solid #e6ddcc; border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 6px 18px rgba(120,100,70,.06); }
+  .card h2 { font-size: 16px; margin: 0 0 10px; }
+  code, pre { background: #f2ece0; border-radius: 8px; }
+  pre { padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 160px; padding: 12px; border: 1px solid #ddd3c0; border-radius: 10px; font: 13px/1.6 Consolas, monospace; resize: vertical; background: #fff; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  button { font: inherit; padding: 9px 18px; border-radius: 10px; border: 1px solid #c9bda6; background: #fff; cursor: pointer; }
+  button.primary { background: #5e7f5a; border-color: #4f6d4b; color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  input[type=number] { width: 90px; padding: 7px 9px; border: 1px solid #ddd3c0; border-radius: 8px; font: inherit; }
+  #status { margin-top: 12px; min-height: 24px; font-size: 14px; }
+  .ok { color: #3f7a3a; }
+  .bad { color: #b3452f; }
+  ol { padding-left: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>把旧院子的数据搬过来</h1>
+  <div class="sub">桌宠的本地小服务已经在跑。照下面三步，旧网页里的花、钱包、心事记录就能接上。</div>
+
+  <div class="card">
+    <h2>① 从旧网页导出</h2>
+    <ol>
+      <li>用浏览器打开原来那个「拾律」网页（双击 html 文件那一种）。</li>
+      <li>按 F12 打开开发者工具，切到「Console / 控制台」。</li>
+      <li>整行粘贴下面这段，回车。它会把数据复制到剪贴板。</li>
+    </ol>
+    <pre>copy(JSON.stringify(Object.fromEntries(Object.keys(localStorage).filter(k =&gt; k.indexOf('shilv_ext_') !== 0).map(k =&gt; [k, localStorage.getItem(k)]))))</pre>
+    <div class="sub" style="margin:6px 0 0">如果浏览器提示 copy 不可用，就用 <code>JSON.stringify(...)</code> 的结果手动全选复制。</div>
+  </div>
+
+  <div class="card">
+    <h2>② 粘贴到这里</h2>
+    <textarea id="payload" placeholder='{"yhw_yard":"{...}","sl_econ_v1":"{...}"}'></textarea>
+    <div class="row">
+      <label><input type="radio" name="mode" value="merge" checked /> 合并（推荐，取两边的较大值）</label>
+      <label><input type="radio" name="mode" value="replace" /> 用旧网页覆盖</label>
+    </div>
+    <div class="row">
+      <button class="primary" id="go">把数据搬过去</button>
+      <span class="sub" style="margin:0">服务端口 <input type="number" id="port" value="0" /></span>
+      <button id="detect">自动找服务</button>
+    </div>
+    <div id="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>③ 之后</h2>
+    <p style="margin:0">搬完回到 <a href="/yard">院子</a> 刷新一下就行。以后桌宠和网页都走同一个本地数据，浇水、施肥、听花会互相看见。</p>
+  </div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var statusEl = $('status');
+  var portInput = $('port');
+
+  function base() {
+    if (location.protocol === 'http:' || location.protocol === 'https:') { return location.origin; }
+    var p = parseInt(portInput.value, 10);
+    return p > 0 ? ('http://127.0.0.1:' + p) : null;
+  }
+
+  function say(msg, cls) {
+    statusEl.textContent = msg;
+    statusEl.className = cls || '';
+  }
+
+  function detect() {
+    var ports = [];
+    for (var p = 17870; p <= 17920; p++) { ports.push(p); }
+    say('正在找本地服务…');
+    var found = null;
+    var remaining = ports.length;
+    ports.forEach(function (p) {
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 400);
+      fetch('http://127.0.0.1:' + p + '/api/health', { signal: ctrl.signal })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          clearTimeout(timer);
+          if (j && j.ok) { found = p; portInput.value = p; say('找到了：127.0.0.1:' + p, 'ok'); }
+        })
+        .catch(function () { clearTimeout(timer); })
+        .finally(function () {
+          remaining--;
+          if (remaining === 0 && !found) { say('没找到服务，先启动桌宠，再把端口填对。', 'bad'); }
+        });
+    });
+  }
+
+  function go() {
+    var b = base();
+    if (!b) { say('先点「自动找服务」，或者手动填端口。', 'bad'); return; }
+    var raw = $('payload').value.trim();
+    if (!raw) { say('先把导出的 JSON 粘进来。', 'bad'); return; }
+    var keys;
+    try { keys = JSON.parse(raw); } catch (e) { say('这段不是合法 JSON：' + e.message, 'bad'); return; }
+    var mode = document.querySelector('input[name=mode]:checked').value;
+    say('正在导入…');
+    fetch(b + '/api/import', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ mode: mode, keys: keys })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok) {
+        say('导入完成，共 ' + j.imported + ' 个键。去院子刷新看看吧。', 'ok');
+        portInput.value = new URL(b).port;
+      } else {
+        say('服务返回：' + JSON.stringify(j), 'bad');
+      }
+    }).catch(function (e) { say('连不上服务：' + e.message, 'bad'); });
+  }
+
+  $('go').addEventListener('click', go);
+  $('detect').addEventListener('click', detect);
+
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    portInput.value = location.port || '80';
+  } else {
+    detect();
+  }
+})();
+</script>
+</body>
+</html>
