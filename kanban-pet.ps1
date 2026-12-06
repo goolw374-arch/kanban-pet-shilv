@@ -617,9 +617,9 @@ $posFile = Join-Path $stateDir "position.txt"
 
 
     <Canvas x:Name="BirdLayer" IsHitTestVisible="False" Visibility="Collapsed">
-      <Image x:Name="BirdCage" Width="54" Height="68" Canvas.Left="216" Canvas.Top="226" Stretch="Uniform">
+      <Image x:Name="BirdCage" Width="52" Height="78" Canvas.Left="210" Canvas.Top="245" Stretch="Uniform">
         <Image.RenderTransform>
-          <RotateTransform x:Name="BirdSwing" CenterX="27" CenterY="4" Angle="0"/>
+          <RotateTransform x:Name="BirdSwing" CenterX="26" CenterY="3" Angle="0"/>
         </Image.RenderTransform>
       </Image>
     </Canvas>

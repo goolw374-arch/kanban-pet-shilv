@@ -76,46 +76,58 @@ def cage(name, flap=0.0):
     img = canvas(W, H)
     d = ImageDraw.Draw(img)
     cx = 100
-
-    # 挂钩 + 提手
-    d.arc([P(cx - 11, 4), P(cx + 11, 26)], 190, 350, fill=BAMBOO_D, width=int(2.6 * S))
-    bar(d, cx - 9, 22, cx - 40, 52, BAMBOO_D, 2.4)
-    bar(d, cx + 9, 22, cx + 40, 52, BAMBOO_D, 2.4)
     top, bot = 56, 202
     left, right = cx - 60, cx + 60
-    # 提手吊线接到顶部横梁
-    bar(d, cx - 9, 24, left + 8, top + 2, BAMBOO_D, 2.2)
-    bar(d, cx + 9, 24, right - 8, top + 2, BAMBOO_D, 2.2)
+
+    # 笼身内衬：不透明浅色垫底，避免隔着笼条看见身体（看着像穿模）
+    d.rounded_rectangle([P(left + 1, top + 2), P(right - 1, bot - 6)], radius=int(16 * S),
+                        fill=(246, 236, 214, 208))
+    d.rounded_rectangle([P(left + 6, top + 8), P(right - 6, bot - 12)], radius=int(12 * S),
+                        fill=(238, 226, 200, 216))
+
+    # 站棍（在鸟后面）
+    bar(d, cx - 44, 158, cx + 44, 154, BAMBOO_D, 3.4)
+    bar(d, cx - 44, 158, cx - 47, 166, BAMBOO_D, 2.2)
+    bar(d, cx + 44, 154, cx + 47, 162, BAMBOO_D, 2.2)
+
+    # 笼里的小红雀（画在笼条后面，才像关在里头）
+    bird(d, cx - 8, 142, 1.15, flap=flap, sing=(flap > 0.5))
+
     # 立柱
     bar(d, left, top, left - 3, bot, BAMBOO, 3.2)
     bar(d, right, top, right + 3, bot, BAMBOO, 3.2)
     # 竖栏
     for i in range(1, 9):
         x = left + (right - left) * i / 9.0
-        d.line([P(x, top + 2), P(x, bot)], fill=BAMBOO, width=int(1.7 * S))
+        d.line([P(x, top + 2), P(x, bot)], fill=(168, 126, 70, 240), width=int(1.9 * S))
     # 顶部横梁（双梁）+ 底部箍
     bar(d, left - 4, top, right + 4, top, BAMBOO_D, 3.4)
     bar(d, left - 2, top - 6, right + 2, top - 6, BAMBOO, 2.6)
     d.ellipse([P(cx - 9, top - 15), P(cx + 9, top - 3)], fill=BAMBOO_L)
     bar(d, left - 4, bot - 7, right + 4, bot - 7, BAMBOO_D, 3.0)
 
-    # 站棍
-    bar(d, cx - 44, 158, cx + 44, 154, BAMBOO_D, 3.4)
-    bar(d, cx - 44, 158, cx - 47, 166, BAMBOO_D, 2.2)
-    bar(d, cx + 44, 154, cx + 47, 162, BAMBOO_D, 2.2)
-
-    # 笼里的小红雀
-    bird(d, cx - 8, 142, 1.15, flap=flap, sing=(flap > 0.5))
-
     # 底座
     d.ellipse([P(cx - 66, bot - 10), P(cx + 66, bot + 8)], fill=BAMBOO_D)
     d.ellipse([P(cx - 64, bot - 14), P(cx + 64, bot + 2)], fill=BAMBOO_L)
     d.ellipse([P(cx - 56, bot - 12), P(cx + 56, bot - 3)], fill=(238, 224, 198, 255))
-    # 底座描边
     d.arc([P(cx - 64, bot - 14), P(cx + 64, bot + 2)], 0, 360, fill=BAMBOO_D, width=int(1.4 * S))
 
+    # 挂钩 + 提手
+    d.arc([P(cx - 11, 4), P(cx + 11, 26)], 190, 350, fill=BAMBOO_D, width=int(2.6 * S))
+    bar(d, cx - 9, 22, left + 12, top + 2, BAMBOO_D, 2.4)
+    bar(d, cx + 9, 22, right - 12, top + 2, BAMBOO_D, 2.4)
+
     img = img.filter(ImageFilter.SMOOTH)
-    img.resize((W // 2, H // 2), Image.LANCZOS).save(os.path.join(OUT, name))
+
+    # 往上加一段"提绳 + 圆环"，让笼子看起来是被手提着（而不是凭空吊着）
+    PAD = 50
+    out = canvas(W, H + PAD)
+    out.alpha_composite(img, (0, PAD * S))
+    d2 = ImageDraw.Draw(out)
+    bar(d2, cx, 6, cx, PAD + 24, BAMBOO_D, 2.6)
+    d2.ellipse([P(cx - 5, 1), P(cx + 5, 11)], fill=BAMBOO_L)
+    d2.ellipse([P(cx - 5, 1), P(cx + 5, 11)], outline=BAMBOO_D, width=int(1.2 * S))
+    out.resize((W // 2, (H + PAD) // 2), Image.LANCZOS).save(os.path.join(OUT, name))
     print("saved", name)
 
 

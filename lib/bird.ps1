@@ -237,7 +237,7 @@ function Update-BirdSwing {
   # 跟着步子轻微上下颠
   if ($script:BirdCage) {
     $bob = [Math]::Sin($script:Bird.Phase * 2.0) * 1.6
-    [System.Windows.Controls.Canvas]::SetTop($script:BirdCage, 226.0 + $bob)
+    [System.Windows.Controls.Canvas]::SetTop($script:BirdCage, 245.0 + $bob)
   }
   # 往左走时人物会镜像，笼子跟着镜像，始终在提它的那只手边
   if ($script:BirdMirror) {
