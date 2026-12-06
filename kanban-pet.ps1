@@ -520,7 +520,7 @@ $posFile = Join-Path $stateDir "position.txt"
           </Canvas.RenderTransform>
 
 
-          <Ellipse x:Name="EyePupil" Width="14" Height="14" Fill="#201E1B" Canvas.Left="111.9" Canvas.Top="50.1"/>
+          <Ellipse x:Name="EyePupil" Width="11" Height="11" Fill="#201E1B" Canvas.Left="113.4" Canvas.Top="51.6"/>
 
 
         </Canvas>
@@ -551,7 +551,7 @@ $posFile = Join-Path $stateDir "position.txt"
 
 
 
-        <Ellipse Width="14" Height="13" Fill="#F4F0E5" Canvas.Left="118.1" Canvas.Top="144.8"/>
+        <Ellipse Width="12" Height="10" Fill="#F4F0E5" Canvas.Left="118.5" Canvas.Top="145.5"/>
 
 
 
@@ -559,7 +559,7 @@ $posFile = Join-Path $stateDir "position.txt"
 
 
 
-              Data="M 117,147 Q 124,155 132,147"/>
+              Data="M 117,148 Q 124,154 132,148"/>
 
 
 

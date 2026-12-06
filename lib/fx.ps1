@@ -1906,8 +1906,29 @@ $script:EditorLines = @(
 $script:LookTimer = New-Object System.Windows.Threading.DispatcherTimer
 $script:LookTimer.Interval = [TimeSpan]::FromMilliseconds(40)
 $script:LookTimer.Add_Tick({
-  if (-not $script:LookAtMouseEnabled -or $script:AnimState -ne 'idle' -or $script:Walk.Enabled) {
+  # 只在「静止画稿」上画矢量眼珠：走路帧/浇水帧/姿势图都自带眼睛，叠层会双影
+  $idleArt = $true
+  try {
+    if ($script:Kanban -and $script:Kanban.Source) {
+      $src = $script:Kanban.Source
+      $others = @()
+      if ($script:WalkFrames) { $others += $script:WalkFrames }
+      if ($script:WaterFrames) { $others += $script:WaterFrames }
+      if ($script:PoseBitmaps) { $others += @($script:PoseBitmaps.Values) }
+      if ($script:FertBitmap) { $others += $script:FertBitmap }
+      foreach ($s in $others) {
+        if ($s -and [object]::ReferenceEquals($s, $src)) { $idleArt = $false; break }
+      }
+    }
+  } catch { $idleArt = $true }
+  # posing 期间源图会临时换成姿势图（自带眼睛），换回静止画稿的那几帧也要有眼珠
+  if (-not $idleArt -or ($script:AnimState -ne 'idle' -and $script:AnimState -ne 'posing')) {
     if ($script:EyeLayer) { $script:EyeLayer.Visibility = [System.Windows.Visibility]::Collapsed }
+    return
+  }
+  if (-not $script:LookAtMouseEnabled) {
+    # 不追随鼠标时也给一只静止的眼珠，画稿原眼珠已经抹掉，不能再藏
+    if ($script:EyeLayer) { $script:EyeLayer.Visibility = [System.Windows.Visibility]::Visible }
     return
   }
   try {
