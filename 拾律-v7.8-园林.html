@@ -10,7 +10,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module">;(function(){if(window.__SHILV_DEMO_NS_ON__)return;window.__SHILV_DEMO_NS_ON__=1;var SUF="_demo",KEYS={sl_econ_v1:1,sl_mature_v1:1,sl_poem_v1:1,sl_desk_flower_id:1,yhw_records:1,yhw_yard:1,yhw_garden:1,yhw_card_last:1,yhw_seeded:1,yhw_sent_flowers:1,yhw_worries_audio:1,yhw_last_story_date:1,yhw_story_unlocks:1,yhw_weekly_reports:1,yhw_guesses:1,yhw_tree:1,yhw_shape:1};function segs(h){var raw=String(h==null?(location.hash||""):h).replace(/^#/,"").trim();if(!raw)return[];return raw.split("&").map(function(s){return s.trim()}).filter(Boolean)}function isDemo(h){var ps=segs(h);for(var i=0;i<ps.length;i++){var s=ps[i];if(s==="demo"||s==="demo=1"||s==="demo=true")return true}return false}var curDemo=isDemo(),modeEpoch=1,modeListeners=[];function syncMode(){var next=isDemo();if(next!==curDemo){var prev=curDemo;curDemo=next;modeEpoch++;var list=modeListeners.slice();for(var i=0;i<list.length;i++){try{list[i]({prevDemo:prev,nextDemo:next,epoch:modeEpoch})}catch(e){}}return true}return false}function getModeEpoch(){syncMode();return modeEpoch}function captureScope(){syncMode();return{demo:curDemo,epoch:modeEpoch}}function isScopeValid(scope){syncMode();if(!scope)return true;return scope.demo===curDemo&&scope.epoch===modeEpoch}function onModeChange(fn){if(typeof fn!=="function")return function(){};modeListeners.push(fn);return function(){var idx=modeListeners.indexOf(fn);if(idx>=0)modeListeners.splice(idx,1)}}function storeKey(k,scope){syncMode();if(scope&&!isScopeValid(scope))return"";var s=String(k||"");return(curDemo&&KEYS[s])?(s+SUF):s}function extractCardToken(h){var ps=segs(h);for(var i=0;i<ps.length;i++){if(ps[i].indexOf("f=")===0)return ps[i].slice(2)}return""}function stripCardHash(h){var ps=segs(h).filter(function(s){return s.indexOf("f=")!==0});return ps.length?("#"+ps.join("&")):""}function clearDemoData(){var ks=Object.keys(KEYS);for(var i=0;i<ks.length;i++){try{localStorage.removeItem(ks[i]+SUF)}catch(e){}}if(window.__SHILV_REFRESH_YARD__)window.__SHILV_REFRESH_YARD__();return true}window.addEventListener("hashchange",function(){syncMode()});window.addEventListener("popstate",function(){syncMode()});window.__SHILV_IS_DEMO__=isDemo;window.__SHILV_STORE_KEY__=storeKey;window.__SHILV_DEMO_KEYS__=Object.keys(KEYS).map(function(k){return k+SUF});window.__SHILV_EXTRACT_CARD_TOKEN__=extractCardToken;window.__SHILV_STRIP_CARD_HASH__=stripCardHash;window.__SHILV_CLEAR_DEMO__=clearDemoData;window.__SHILV_MODE_EPOCH__=getModeEpoch;window.__SHILV_CAPTURE_SCOPE__=captureScope;window.__SHILV_IS_SCOPE_VALID__=isScopeValid;window.__SHILV_ON_MODE_CHANGE__=onModeChange;window.__SHILV_SYNC_MODE__=syncMode})();
+    <script type="module">;(function(){if(window.__SHILV_DEMO_NS_ON__)return;window.__SHILV_DEMO_NS_ON__=1;var SUF="_demo",KEYS={sl_econ_v1:1,sl_mature_v1:1,sl_poem_v1:1,sl_desk_flower_id:1,yhw_records:1,yhw_yard:1,yhw_garden:1,yhw_card_last:1,yhw_seeded:1,yhw_sent_flowers:1,yhw_worries_audio:1,yhw_last_story_date:1,yhw_story_unlocks:1,yhw_weekly_reports:1,yhw_garden_cage_v1:1,yhw_guesses:1,yhw_tree:1,yhw_shape:1};function segs(h){var raw=String(h==null?(location.hash||""):h).replace(/^#/,"").trim();if(!raw)return[];return raw.split("&").map(function(s){return s.trim()}).filter(Boolean)}function isDemo(h){var ps=segs(h);for(var i=0;i<ps.length;i++){var s=ps[i];if(s==="demo"||s==="demo=1"||s==="demo=true")return true}return false}var curDemo=isDemo(),modeEpoch=1,modeListeners=[];function syncMode(){var next=isDemo();if(next!==curDemo){var prev=curDemo;curDemo=next;modeEpoch++;var list=modeListeners.slice();for(var i=0;i<list.length;i++){try{list[i]({prevDemo:prev,nextDemo:next,epoch:modeEpoch})}catch(e){}}return true}return false}function getModeEpoch(){syncMode();return modeEpoch}function captureScope(){syncMode();return{demo:curDemo,epoch:modeEpoch}}function isScopeValid(scope){syncMode();if(!scope)return true;return scope.demo===curDemo&&scope.epoch===modeEpoch}function onModeChange(fn){if(typeof fn!=="function")return function(){};modeListeners.push(fn);return function(){var idx=modeListeners.indexOf(fn);if(idx>=0)modeListeners.splice(idx,1)}}function storeKey(k,scope){syncMode();if(scope&&!isScopeValid(scope))return"";var s=String(k||"");return(curDemo&&KEYS[s])?(s+SUF):s}function extractCardToken(h){var ps=segs(h);for(var i=0;i<ps.length;i++){if(ps[i].indexOf("f=")===0)return ps[i].slice(2)}return""}function stripCardHash(h){var ps=segs(h).filter(function(s){return s.indexOf("f=")!==0});return ps.length?("#"+ps.join("&")):""}function clearDemoData(){var ks=Object.keys(KEYS);for(var i=0;i<ks.length;i++){try{localStorage.removeItem(ks[i]+SUF)}catch(e){}}if(window.__SHILV_REFRESH_YARD__)window.__SHILV_REFRESH_YARD__();return true}window.addEventListener("hashchange",function(){syncMode()});window.addEventListener("popstate",function(){syncMode()});window.__SHILV_IS_DEMO__=isDemo;window.__SHILV_STORE_KEY__=storeKey;window.__SHILV_DEMO_KEYS__=Object.keys(KEYS).map(function(k){return k+SUF});window.__SHILV_EXTRACT_CARD_TOKEN__=extractCardToken;window.__SHILV_STRIP_CARD_HASH__=stripCardHash;window.__SHILV_CLEAR_DEMO__=clearDemoData;window.__SHILV_MODE_EPOCH__=getModeEpoch;window.__SHILV_CAPTURE_SCOPE__=captureScope;window.__SHILV_IS_SCOPE_VALID__=isScopeValid;window.__SHILV_ON_MODE_CHANGE__=onModeChange;window.__SHILV_SYNC_MODE__=syncMode})();
 var t=Object.create,n=Object.defineProperty,r=Object.getOwnPropertyDescriptor,i=Object.getOwnPropertyNames,a=Object.getPrototypeOf,o=Object.prototype.hasOwnProperty,s=(t,n)=>()=>(n||(t((n={exports:{}}).exports,n,n.exports),t=null),n.exports),c=(t,a,s,c)=>{if(a&&typeof a==`object`||typeof a==`function`)for(var l=i(a),u=0,d=l.length,f;u<d;u++)f=l[u],!o.call(t,f)&&f!==s&&n(t,f,{get:(t=>a[t]).bind(null,f),enumerable:!(c=r(a,f))||c.enumerable});return t},l=(r,i,s)=>(s=r==null?{}:t(a(r)),c(i||!r||!r.__esModule||!o.call(r,`default`)?n(s,`default`,{value:r,enumerable:!0}):s,r)),u=(t=>typeof require<`u`?require:typeof Proxy<`u`?new Proxy(t,{get:(t,n)=>(typeof require<`u`?require:t)[n]}):t)(function(t){if(typeof require<`u`)return require.apply(this,arguments);throw Error('Calling `require` for "'+t+"\" in an environment that doesn't expose the `require` function. See https://rolldown.rs/in-depth/bundling-cjs#require-external-modules for more details.")});(function(){let t=document.createElement(`link`).relList;if(t&&t.supports&&t.supports(`modulepreload`))return;for(let t of document.querySelectorAll(`link[rel="modulepreload"]`))r(t);new MutationObserver(t=>{for(let n of t)if(n.type===`childList`)for(let t of n.addedNodes)t.tagName===`LINK`&&t.rel===`modulepreload`&&r(t)}).observe(document,{childList:!0,subtree:!0});function n(t){let n={};return t.integrity&&(n.integrity=t.integrity),t.referrerPolicy&&(n.referrerPolicy=t.referrerPolicy),n.credentials=t.crossOrigin===`use-credentials`?`include`:t.crossOrigin===`anonymous`?`omit`:`same-origin`,n}function r(t){if(t.ep)return;t.ep=!0;let r=n(t);fetch(t.href,r)}})();var d=s((t=>{var n=Symbol.for(`react.transitional.element`),r=Symbol.for(`react.portal`),i=Symbol.for(`react.fragment`),a=Symbol.for(`react.strict_mode`),o=Symbol.for(`react.profiler`),s=Symbol.for(`react.consumer`),c=Symbol.for(`react.context`),l=Symbol.for(`react.forward_ref`),u=Symbol.for(`react.suspense`),d=Symbol.for(`react.memo`),f=Symbol.for(`react.lazy`),p=Symbol.for(`react.activity`),m=Symbol.for(`react.view_transition`),h=Symbol.iterator;function g(t){return typeof t!=`object`||!t?null:(t=h&&t[h]||t[`@@iterator`],typeof t==`function`?t:null)}var _={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},v=Object.assign,y={};function b(t,n,r){this.props=t,this.context=n,this.refs=y,this.updater=r||_}b.prototype.isReactComponent={},b.prototype.setState=function(t,n){if(typeof t!=`object`&&typeof t!=`function`&&t!=null)throw Error(`takes an object of state variables to update or a function which returns an object of state variables.`);this.updater.enqueueSetState(this,t,n,`setState`)},b.prototype.forceUpdate=function(t){this.updater.enqueueForceUpdate(this,t,`forceUpdate`)};function x(){}x.prototype=b.prototype;function S(t,n,r){this.props=t,this.context=n,this.refs=y,this.updater=r||_}var C=S.prototype=new x;C.constructor=S,v(C,b.prototype),C.isPureReactComponent=!0;var w=Array.isArray;function T(){}var E={H:null,A:null,T:null,S:null},D=Object.prototype.hasOwnProperty;function O(t,r,i){var a=i.ref;return{$$typeof:n,type:t,key:r,ref:a===void 0?null:a,props:i}}function k(t,n){return O(t.type,n,t.props)}function A(t){return typeof t==`object`&&!!t&&t.$$typeof===n}function j(t){var n={"=":`=0`,":":`=2`};return`$`+t.replace(/[=:]/g,function(t){return n[t]})}var M=/\/+/g;function N(t,n){return typeof t==`object`&&t&&t.key!=null?j(``+t.key):n.toString(36)}function P(t){switch(t.status){case`fulfilled`:return t.value;case`rejected`:throw t.reason;default:switch(typeof t.status==`string`?t.then(T,T):(t.status=`pending`,t.then(function(n){t.status===`pending`&&(t.status=`fulfilled`,t.value=n)},function(n){t.status===`pending`&&(t.status=`rejected`,t.reason=n)})),t.status){case`fulfilled`:return t.value;case`rejected`:throw t.reason}}throw t}function F(t,i,a,o,s){var c=typeof t;(c===`undefined`||c===`boolean`)&&(t=null);var l=!1;if(t===null)l=!0;else switch(c){case`bigint`:case`string`:case`number`:l=!0;break;case`object`:switch(t.$$typeof){case n:case r:l=!0;break;case f:return l=t._init,F(l(t._payload),i,a,o,s)}}if(l)return s=s(t),l=o===``?`.`+N(t,0):o,w(s)?(a=``,l!=null&&(a=l.replace(M,`$&/`)+`/`),F(s,i,a,``,function(t){return t})):s!=null&&(A(s)&&(s=k(s,a+(s.key==null||t&&t.key===s.key?``:(``+s.key).replace(M,`$&/`)+`/`)+l)),i.push(s)),1;l=0;var u=o===``?`.`:o+`:`;if(w(t))for(var d=0;d<t.length;d++)o=t[d],c=u+N(o,d),l+=F(o,i,a,c,s);else if(d=g(t),typeof d==`function`)for(t=d.call(t),d=0;!(o=t.next()).done;)o=o.value,c=u+N(o,d++),l+=F(o,i,a,c,s);else if(c===`object`){if(typeof t.then==`function`)return F(P(t),i,a,o,s);throw i=String(t),Error(`Objects are not valid as a React child (found: `+(i===`[object Object]`?`object with keys {`+Object.keys(t).join(`, `)+`}`:i)+`). If you meant to render a collection of children, use an array instead.`)}return l}function I(t,n,r){if(t==null)return t;var i=[],a=0;return F(t,i,``,``,function(t){return n.call(r,t,a++)}),i}function L(t){if(t._status===-1){var n=t._result,r=n();r.then(function(n){(t._status===0||t._status===-1)&&(t._status=1,t._result=n,r.status===void 0&&(r.status=`fulfilled`,r.value=n))},function(n){(t._status===0||t._status===-1)&&(t._status=2,t._result=n,r.status===void 0&&(r.status=`rejected`,r.reason=n))}),t._status===-1&&(t._status=0,t._result=r)}if(t._status===1)return t._result.default;throw t._result}var R=typeof reportError==`function`?reportError:function(t){if(typeof window==`object`&&typeof window.ErrorEvent==`function`){var n=new window.ErrorEvent(`error`,{bubbles:!0,cancelable:!0,message:typeof t==`object`&&t&&typeof t.message==`string`?String(t.message):String(t),error:t});if(!window.dispatchEvent(n))return}else if(typeof process==`object`&&typeof process.emit==`function`){process.emit(`uncaughtException`,t);return}console.error(t)};function ee(t){var n=E.T,r={};r.types=n===null?null:n.types,E.T=r;try{var i=t(),a=E.S;a!==null&&a(r,i),typeof i==`object`&&i&&typeof i.then==`function`&&i.then(T,R)}catch(t){R(t)}finally{n!==null&&r.types!==null&&(n.types=r.types),E.T=n}}function z(t){var n=E.T;if(n!==null){var r=n.types;r===null?n.types=[t]:r.indexOf(t)===-1&&r.push(t)}else ee(z.bind(null,t))}var te={map:I,forEach:function(t,n,r){I(t,function(){n.apply(this,arguments)},r)},count:function(t){var n=0;return I(t,function(){n++}),n},toArray:function(t){return I(t,function(t){return t})||[]},only:function(t){if(!A(t))throw Error(`React.Children.only expected to receive a single React element child.`);return t}};t.Activity=p,t.Children=te,t.Component=b,t.Fragment=i,t.Profiler=o,t.PureComponent=S,t.StrictMode=a,t.Suspense=u,t.ViewTransition=m,t.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE=E,t.__COMPILER_RUNTIME={__proto__:null,c:function(t){return E.H.useMemoCache(t)}},t.addTransitionType=z,t.cache=function(t){return function(){return t.apply(null,arguments)}},t.cacheSignal=function(){return null},t.cloneElement=function(t,n,r){if(t==null)throw Error(`The argument must be a React element, but you passed `+t+`.`);var i=v({},t.props),a=t.key;if(n!=null)for(o in n.key!==void 0&&(a=``+n.key),n)!D.call(n,o)||o===`key`||o===`__self`||o===`__source`||o===`ref`&&n.ref===void 0||(i[o]=n[o]);var o=arguments.length-2;if(o===1)i.children=r;else if(1<o){for(var s=Array(o),c=0;c<o;c++)s[c]=arguments[c+2];i.children=s}return O(t.type,a,i)},t.createContext=function(t){return t={$$typeof:c,_currentValue:t,_currentValue2:t,_threadCount:0,Provider:null,Consumer:null},t.Provider=t,t.Consumer={$$typeof:s,_context:t},t},t.createElement=function(t,n,r){var i,a={},o=null;if(n!=null)for(i in n.key!==void 0&&(o=``+n.key),n)D.call(n,i)&&i!==`key`&&i!==`__self`&&i!==`__source`&&(a[i]=n[i]);var s=arguments.length-2;if(s===1)a.children=r;else if(1<s){for(var c=Array(s),l=0;l<s;l++)c[l]=arguments[l+2];a.children=c}if(t&&t.defaultProps)for(i in s=t.defaultProps,s)a[i]===void 0&&(a[i]=s[i]);return O(t,o,a)},t.createRef=function(){return{current:null}},t.forwardRef=function(t){return{$$typeof:l,render:t}},t.isValidElement=A,t.lazy=function(t){return{$$typeof:f,_payload:{_status:-1,_result:t},_init:L}},t.memo=function(t,n){return{$$typeof:d,type:t,compare:n===void 0?null:n}},t.startTransition=ee,t.unstable_useCacheRefresh=function(){return E.H.useCacheRefresh()},t.use=function(t){return E.H.use(t)},t.useActionState=function(t,n,r){return E.H.useActionState(t,n,r)},t.useCallback=function(t,n){return E.H.useCallback(t,n)},t.useContext=function(t){return E.H.useContext(t)},t.useDebugValue=function(){},t.useDeferredValue=function(t,n){return E.H.useDeferredValue(t,n)},t.useEffect=function(t,n){return E.H.useEffect(t,n)},t.useEffectEvent=function(t){return E.H.useEffectEvent(t)},t.useId=function(){return E.H.useId()},t.useImperativeHandle=function(t,n,r){return E.H.useImperativeHandle(t,n,r)},t.useInsertionEffect=function(t,n){return E.H.useInsertionEffect(t,n)},t.useLayoutEffect=function(t,n){return E.H.useLayoutEffect(t,n)},t.useMemo=function(t,n){return E.H.useMemo(t,n)},t.useOptimistic=function(t,n){return E.H.useOptimistic(t,n)},t.useReducer=function(t,n,r){return E.H.useReducer(t,n,r)},t.useRef=function(t){return E.H.useRef(t)},t.useState=function(t){return E.H.useState(t)},t.useSyncExternalStore=function(t,n,r){return E.H.useSyncExternalStore(t,n,r)},t.useTransition=function(){return E.H.useTransition()},t.version=`19.3.1`})),f=s(((t,n)=>{n.exports=d()})),p=s((t=>{function n(t,n){var r=t.length;t.push(n);a:for(;0<r;){var i=r-1>>>1,o=t[i];if(0<a(o,n))t[i]=n,t[r]=o,r=i;else break a}}function r(t){return t.length===0?null:t[0]}function i(t){if(t.length===0)return null;var n=t[0],r=t.pop();if(r!==n){t[0]=r;a:for(var i=0,o=t.length,s=o>>>1;i<s;){var c=2*(i+1)-1,l=t[c],u=c+1,d=t[u];if(0>a(l,r))u<o&&0>a(d,l)?(t[i]=d,t[u]=r,i=u):(t[i]=l,t[c]=r,i=c);else if(u<o&&0>a(d,r))t[i]=d,t[u]=r,i=u;else break a}}return n}function a(t,n){var r=t.sortIndex-n.sortIndex;return r===0?t.id-n.id:r}if(t.unstable_now=void 0,typeof performance==`object`&&typeof performance.now==`function`){var o=performance;t.unstable_now=function(){return o.now()}}else{var s=Date,c=s.now();t.unstable_now=function(){return s.now()-c}}var l=[],u=[],d=1,f=null,p=3,m=!1,h=!1,g=!1,_=!1,v=typeof setTimeout==`function`?setTimeout:null,y=typeof clearTimeout==`function`?clearTimeout:null,b=typeof setImmediate<`u`?setImmediate:null;function x(t){for(var a=r(u);a!==null;){if(a.callback===null)i(u);else if(a.startTime<=t)i(u),a.sortIndex=a.expirationTime,n(l,a);else break;a=r(u)}}function S(t){if(g=!1,x(t),!h){if(r(l)!==null)h=!0,C||(C=!0,k());else{var n=r(u);n!==null&&M(S,n.startTime-t)}}}var C=!1,w=-1,T=5,E=-1;function D(){return _?!0:!(t.unstable_now()-E<T)}function O(){if(_=!1,C){var n=t.unstable_now();E=n;var a=!0;try{a:{h=!1,g&&(g=!1,y(w),w=-1),m=!0;var o=p;try{b:{for(x(n),f=r(l);f!==null&&!(f.expirationTime>n&&D());){var s=f.callback;if(typeof s==`function`){f.callback=null,p=f.priorityLevel;var c=s(f.expirationTime<=n);if(n=t.unstable_now(),typeof c==`function`){f.callback=c,x(n),a=!0;break b}f===r(l)&&i(l),x(n)}else i(l);f=r(l)}if(f!==null)a=!0;else{var d=r(u);d!==null&&M(S,d.startTime-n),a=!1}}break a}finally{f=null,p=o,m=!1}a=void 0}}finally{a?k():C=!1}}}var k;if(typeof b==`function`)k=function(){b(O)};else if(typeof MessageChannel<`u`){var A=new MessageChannel,j=A.port2;A.port1.onmessage=O,k=function(){j.postMessage(null)}}else k=function(){v(O,0)};function M(n,r){w=v(function(){n(t.unstable_now())},r)}t.unstable_IdlePriority=5,t.unstable_ImmediatePriority=1,t.unstable_LowPriority=4,t.unstable_NormalPriority=3,t.unstable_Profiling=null,t.unstable_UserBlockingPriority=2,t.unstable_cancelCallback=function(t){t.callback=null},t.unstable_forceFrameRate=function(t){0>t||125<t?console.error(`forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported`):T=0<t?Math.floor(1e3/t):5},t.unstable_getCurrentPriorityLevel=function(){return p},t.unstable_next=function(t){switch(p){case 1:case 2:case 3:var n=3;break;default:n=p}var r=p;p=n;try{return t()}finally{p=r}},t.unstable_requestPaint=function(){_=!0},t.unstable_runWithPriority=function(t,n){switch(t){case 1:case 2:case 3:case 4:case 5:break;default:t=3}var r=p;p=t;try{return n()}finally{p=r}},t.unstable_scheduleCallback=function(i,a,o){var s=t.unstable_now();switch(typeof o==`object`&&o?(o=o.delay,o=typeof o==`number`&&0<o?s+o:s):o=s,i){case 1:var c=-1;break;case 2:c=250;break;case 5:c=1073741823;break;case 4:c=1e4;break;default:c=5e3}return c=o+c,i={id:d++,callback:a,priorityLevel:i,startTime:o,expirationTime:c,sortIndex:-1},o>s?(i.sortIndex=o,n(u,i),r(l)===null&&i===r(u)&&(g?(y(w),w=-1):g=!0,M(S,o-s))):(i.sortIndex=c,n(l,i),h||m||(h=!0,C||(C=!0,k()))),i},t.unstable_shouldYield=D,t.unstable_wrapCallback=function(t){var n=p;return function(){var r=p;p=n;try{return t.apply(this,arguments)}finally{p=r}}}})),m=s(((t,n)=>{n.exports=p()})),h=s((t=>{var n=f();function r(t){var n=`https://react.dev/errors/`+t;if(1<arguments.length){n+=`?args[]=`+encodeURIComponent(arguments[1]);for(var r=2;r<arguments.length;r++)n+=`&args[]=`+encodeURIComponent(arguments[r])}return`Minified React error #`+t+`; visit `+n+` for the full message or use the non-minified dev environment for full errors and additional helpful warnings.`}function i(){}var a={d:{f:i,r:function(){throw Error(r(522))},D:i,C:i,L:i,m:i,X:i,S:i,M:i},p:0,findDOMNode:null},o=Symbol.for(`react.portal`),s=Symbol.for(`react.recoverable`),c=Symbol.for(`react.optimistic_key`);function l(t,n,r){var i=3<arguments.length&&arguments[3]!==void 0?arguments[3]:null;return{$$typeof:o,key:i==null?null:i===c?c:``+i,children:t,containerInfo:n,implementation:r}}var u=n.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;function d(t,n){if(t===`font`)return``;if(typeof n==`string`)return n===`use-credentials`?n:``}t.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE=a,t.browser=function(t){return{$$typeof:s,_reason:t}},t.createPortal=function(t,n){var i=2<arguments.length&&arguments[2]!==void 0?arguments[2]:null;if(!n||n.nodeType!==1&&n.nodeType!==9&&n.nodeType!==11)throw Error(r(299));return l(t,n,null,i)},t.flushSync=function(t){var n=u.T,r=a.p;try{if(u.T=null,a.p=2,t)return t()}finally{u.T=n,a.p=r,a.d.f()}},t.preconnect=function(t,n){typeof t==`string`&&(n?(n=n.crossOrigin,n=typeof n==`string`?n===`use-credentials`?n:``:void 0):n=null,a.d.C(t,n))},t.prefetchDNS=function(t){typeof t==`string`&&a.d.D(t)},t.preinit=function(t,n){if(typeof t==`string`&&n&&typeof n.as==`string`){var r=n.as,i=d(r,n.crossOrigin),o=typeof n.integrity==`string`?n.integrity:void 0,s=typeof n.fetchPriority==`string`?n.fetchPriority:void 0;r===`style`?a.d.S(t,typeof n.precedence==`string`?n.precedence:void 0,{crossOrigin:i,integrity:o,fetchPriority:s}):r===`script`&&a.d.X(t,{crossOrigin:i,integrity:o,fetchPriority:s,nonce:typeof n.nonce==`string`?n.nonce:void 0})}},t.preinitModule=function(t,n){if(typeof t==`string`){if(typeof n==`object`&&n){if(n.as==null||n.as===`script`){var r=d(n.as,n.crossOrigin);a.d.M(t,{crossOrigin:r,integrity:typeof n.integrity==`string`?n.integrity:void 0,nonce:typeof n.nonce==`string`?n.nonce:void 0,fetchPriority:typeof n.fetchPriority==`string`?n.fetchPriority:void 0})}}else n??a.d.M(t)}},t.preload=function(t,n){if(typeof t==`string`&&typeof n==`object`&&n&&typeof n.as==`string`){var r=n.as,i=d(r,n.crossOrigin);a.d.L(t,r,{crossOrigin:i,integrity:typeof n.integrity==`string`?n.integrity:void 0,nonce:typeof n.nonce==`string`?n.nonce:void 0,type:typeof n.type==`string`?n.type:void 0,fetchPriority:typeof n.fetchPriority==`string`?n.fetchPriority:void 0,referrerPolicy:typeof n.referrerPolicy==`string`?n.referrerPolicy:void 0,imageSrcSet:typeof n.imageSrcSet==`string`?n.imageSrcSet:void 0,imageSizes:typeof n.imageSizes==`string`?n.imageSizes:void 0,media:typeof n.media==`string`?n.media:void 0})}},t.preloadModule=function(t,n){if(typeof t==`string`){if(n){var r=d(n.as,n.crossOrigin);a.d.m(t,{as:typeof n.as==`string`&&n.as!==`script`?n.as:void 0,crossOrigin:r,integrity:typeof n.integrity==`string`?n.integrity:void 0,nonce:typeof n.nonce==`string`?n.nonce:void 0,fetchPriority:typeof n.fetchPriority==`string`?n.fetchPriority:void 0})}else a.d.m(t)}},t.requestFormReset=function(t){a.d.r(t)},t.unstable_batchedUpdates=function(t,n){return t(n)},t.useFormState=function(t,n,r){return u.H.useFormState(t,n,r)},t.useFormStatus=function(){return u.H.useHostTransitionStatus()},t.version=`19.3.1`})),g=s(((t,n)=>{function r(){if(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__<`u`&&typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE==`function`)try{__REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(r)}catch(t){console.error(t)}}r(),n.exports=h()})),_=s((t=>{var n=m(),r=f(),i=g();function a(t){var n=`https://react.dev/errors/`+t;if(1<arguments.length){n+=`?args[]=`+encodeURIComponent(arguments[1]);for(var r=2;r<arguments.length;r++)n+=`&args[]=`+encodeURIComponent(arguments[r])}return`Minified React error #`+t+`; visit `+n+` for the full message or use the non-minified dev environment for full errors and additional helpful warnings.`}function o(t){return!(!t||t.nodeType!==1&&t.nodeType!==9&&t.nodeType!==11)}function s(t){for(var n=t,r=n;r&&!r.alternate;)n=r,n.flags&4098&&(t=n.return),r=n.return;for(;n.return;)n=n.return;return n.tag===3?t:null}function c(t){if(t.tag===13){var n=t.memoizedState;if(n===null&&(t=t.alternate,t!==null&&(n=t.memoizedState)),n!==null)return n.dehydrated}return null}function l(t){if(t.tag===31){var n=t.memoizedState;if(n===null&&(t=t.alternate,t!==null&&(n=t.memoizedState)),n!==null)return n.dehydrated}return null}function u(t){if(s(t)!==t)throw Error(a(188))}function d(t){var n=t.alternate;if(!n){if(n=s(t),n===null)throw Error(a(188));return n===t?t:null}for(var r=t,i=n;;){var o=r.return;if(o===null)break;var c=o.alternate;if(c===null){if(i=o.return,i!==null){r=i;continue}break}if(o.child===c.child){for(c=o.child;c;){if(c===r)return u(o),t;if(c===i)return u(o),n;c=c.sibling}throw Error(a(188))}if(r.return!==i.return)r=o,i=c;else{for(var l=!1,d=o.child;d;){if(d===r){l=!0,r=o,i=c;break}if(d===i){l=!0,i=o,r=c;break}d=d.sibling}if(!l){for(d=c.child;d;){if(d===r){l=!0,r=c,i=o;break}if(d===i){l=!0,i=c,r=o;break}d=d.sibling}if(!l)throw Error(a(189))}}if(r.alternate!==i)throw Error(a(190))}if(r.tag!==3)throw Error(a(188));return r.stateNode.current===r?t:n}function p(t){var n=t.tag;if(n===5||n===26||n===27||n===6)return t;for(t=t.child;t!==null;){if(n=p(t),n!==null)return n;t=t.sibling}return null}function h(t,n,r,i,a,o){for(;t!==null;){if((t.tag===5||t.tag===27||t.tag===6)&&r(t,i,a,o)||(t.tag!==22||t.memoizedState===null)&&(n||t.tag!==5&&t.tag!==27)&&h(t.child,n,r,i,a,o))return!0;t=t.sibling}return!1}function _(t){for(t=t.return;t!==null;){if(t.tag===3||t.tag===5||t.tag===27)return t;t=t.return}return null}function v(t){var n=!1;for(t=t.return;t!==null&&(t.tag===4&&(n=!0),t.tag!==3&&t.tag!==5&&t.tag!==27);)t=t.return;return n}function y(t){var n=[null,null],r=_(t);return r===null||b(n,t,r.child,{foundSelf:!1}),n}function b(t,n,r,i){for(;r!==null;){if(r===n)i.foundSelf=!0;else if(r.tag===5||r.tag===27||r.tag===6){if(i.foundSelf)return t[1]=r,!0;t[0]=r}else if((r.tag!==22||r.memoizedState===null)&&b(t,n,r.child,i))return!0;r=r.sibling}return!1}function x(t){switch(t.tag){case 5:case 27:case 6:return t.stateNode;case 3:return t.stateNode.containerInfo;default:throw Error(a(559))}}var S=null,C=null;function w(t,n,r){return t===r||t===n&&(S=t,!0)}function T(t,n,r){return t===r?(C=t,!1):t===n&&(C!==null&&(S=t),!0)}function E(t){if(t===null)return null;do t=t===null?null:t.return;while(t&&t.tag!==5&&t.tag!==27&&t.tag!==3);return t||null}function D(t,n,r){for(var i=0,a=t;a;a=r(a))i++;a=0;for(var o=n;o;o=r(o))a++;for(;0<i-a;)t=r(t),i--;for(;0<a-i;)n=r(n),a--;for(;i--;){if(t===n||n!==null&&t===n.alternate)return t;t=r(t),n=r(n)}return null}var O=Object.assign,k=Symbol.for(`react.element`),A=Symbol.for(`react.transitional.element`),j=Symbol.for(`react.portal`),M=Symbol.for(`react.fragment`),N=Symbol.for(`react.strict_mode`),P=Symbol.for(`react.profiler`),F=Symbol.for(`react.consumer`),I=Symbol.for(`react.context`),L=Symbol.for(`react.forward_ref`),R=Symbol.for(`react.suspense`),ee=Symbol.for(`react.suspense_list`),z=Symbol.for(`react.memo`),te=Symbol.for(`react.lazy`),B=Symbol.for(`react.activity`),V=Symbol.for(`react.legacy_hidden`),H=Symbol.for(`react.memo_cache_sentinel`),ne=Symbol.for(`react.view_transition`),re=Symbol.for(`react.recoverable`),ie=Symbol.iterator;function ae(t){return typeof t!=`object`||!t?null:(t=ie&&t[ie]||t[`@@iterator`],typeof t==`function`?t:null)}var oe=Symbol.for(`react.client.reference`);function se(t){if(t==null)return null;if(typeof t==`function`)return t.$$typeof===oe?null:t.displayName||t.name||null;if(typeof t==`string`)return t;switch(t){case M:return`Fragment`;case P:return`Profiler`;case N:return`StrictMode`;case R:return`Suspense`;case ee:return`SuspenseList`;case B:return`Activity`;case ne:return`ViewTransition`}if(typeof t==`object`)switch(t.$$typeof){case j:return`Portal`;case I:return t.displayName||`Context`;case F:return(t._context.displayName||`Context`)+`.Consumer`;case L:var n=t.render;return t=t.displayName,t||=(t=n.displayName||n.name||``,t===``?`ForwardRef`:`ForwardRef(`+t+`)`),t;case z:return n=t.displayName||null,n===null?se(t.type)||`Memo`:n;case te:n=t._payload,t=t._init;try{return se(t(n))}catch{}}return null}var ce=Array.isArray,U=r.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE,W=i.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE,le={pending:!1,data:null,method:null,action:null},G=[],K=-1;function ue(t){return{current:t}}function q(t){0>K||(t.current=G[K],G[K]=null,K--)}function de(t,n){K++,G[K]=t.current,t.current=n}var J=ue(null),fe=ue(null),Y=ue(null),pe=ue(null);function me(t,n){switch(de(Y,n),de(fe,t),de(J,null),n.nodeType){case 9:case 11:t=(t=n.documentElement)&&(t=t.namespaceURI)?dp(t):0;break;default:if(t=n.tagName,n=n.namespaceURI)n=dp(n),t=fp(n,t);else switch(t){case`svg`:t=1;break;case`math`:t=2;break;default:t=0}}q(J),de(J,t)}function he(){q(J),q(fe),q(Y)}function ge(t){var n=t.memoizedState;n!==null&&(ch._currentValue=n.memoizedState,de(pe,t)),n=J.current;var r=fp(n,t.type);n!==r&&(de(fe,t),de(J,r))}function _e(t){fe.current===t&&(q(J),q(fe)),pe.current===t&&(q(pe),ch._currentValue=le)}var ve,ye;function be(t){if(ve===void 0)try{throw Error()}catch(t){var n=t.stack.trim().match(/\n( *(at )?)/);ve=n&&n[1]||``,ye=-1<t.stack.indexOf(`
     at`)?` (<anonymous>)`:-1<t.stack.indexOf(`@`)?`@unknown:0:0`:``}return`
 `+ve+t+ye}var xe=!1;function Se(t,n){if(!t||xe)return``;xe=!0;var r=Error.prepareStackTrace;Error.prepareStackTrace=void 0;try{var i={DetermineComponentFrameRoot:function(){try{if(n){var r=function(){throw Error()};if(Object.defineProperty(r.prototype,"props",{set:function(){throw Error()}}),typeof Reflect==`object`&&Reflect.construct){try{Reflect.construct(r,[])}catch(t){var i=t}Reflect.construct(t,[],r)}else{try{r.call()}catch(t){i=t}r=!1;try{var a=Object.getOwnPropertyDescriptor(t.prototype,`props`);Object.defineProperty(t.prototype,"props",{configurable:!0,set:function(){throw Error()}}),r=!0,new t}finally{r&&(a===void 0?delete t.prototype.props:Object.defineProperty(t.prototype,"props",a))}}}else{try{throw Error()}catch(t){i=t}(r=t())&&typeof r.catch==`function`&&r.catch(function(){})}}catch(t){if(t&&i&&typeof t.stack==`string`)return[t.stack,i.stack]}return[null,null]}};i.DetermineComponentFrameRoot.displayName=`DetermineComponentFrameRoot`;var a=Object.getOwnPropertyDescriptor(i.DetermineComponentFrameRoot,`name`);a&&a.configurable&&Object.defineProperty(i.DetermineComponentFrameRoot,"name",{value:`DetermineComponentFrameRoot`});var o=i.DetermineComponentFrameRoot(),s=o[0],c=o[1];if(s&&c){var l=s.split(`
@@ -11949,7 +11949,10 @@ function mountScene(session){
   heroHit.position.set(hero.position.x,hero.position.y+0.78,hero.position.z);
   scene.add(heroHit);
   session.hero=hero;session.heroHit=heroHit;session.hideSeekHits=0;
-  var hideSeekBusy=false;
+  var hideSeekBusy=false,hideSeekComplete=false,lastHideTap=-Infinity;
+  var courtyardRoot=null,waterBounds=null,cageGroup=null,cageBird=null,cageDialog=null;
+  var gardenObstacles=[];
+
 
   /* ---------- 碰撞：按园林构件生成 2D 阻挡盒（地面/铺装/农田/回廊地台可走，屋顶树冠按高度自动排除） ---------- */
   var colliders=[];
@@ -11966,6 +11969,148 @@ function mountScene(session){
       if(bb.max.y<lo||bb.min.y>hi)return;    /* 屋顶、树冠、廊顶：从头顶过，不挡 */
       colliders.push({x0:bb.min.x-HERO_R,x1:bb.max.x+HERO_R,z0:bb.min.z-HERO_R,z1:bb.max.z+HERO_R});
     });
+  }
+  function cageStorageKey(){
+    return window.__SHILV_STORE_KEY__ ? window.__SHILV_STORE_KEY__("yhw_garden_cage_v1",session.scope) : "yhw_garden_cage_v1";
+  }
+  function ownedGardenBirds(){
+    try{
+      var list=JSON.parse(localStorage.getItem("yhw_birds")||"[]");
+      return Array.isArray(list)?list.filter(function(b){return b&&typeof b.id==="string";}):[];
+    }catch(e){return [];}
+  }
+  function cageOccupant(){
+    try{
+      var k=cageStorageKey();
+      if(!k)return null;
+      var id=localStorage.getItem(k);
+      return ownedGardenBirds().find(function(b){return b.id===id;})||null;
+    }catch(e){return null;}
+  }
+  function syncCageBird(){
+    if(!cageBird)return;
+    var b=cageOccupant();
+    cageBird.visible=Boolean(b);
+    if(b)cageBird.children[0].material.color.setHex(({huamei:0x9d673f,bailing:0xd6bc75,yingwu:0x63a25f,yeying:0x916c69,wenniao:0x8a98ac,xiangsi:0xc09969})[b.id]||0xd6bc75);
+  }
+  function openGardenCage(){
+    if(!isAlive()||!cageGroup)return;
+    if(cageDialog&&cageDialog.open)return;
+    if(!cageDialog){
+      cageDialog=mkEl("dialog","border:1px solid #c5a66b;border-radius:18px;padding:20px;color:#423522;background:#fff9ed;width:min(88vw,350px);");
+      cageDialog.setAttribute("aria-label","田边鸟笼");
+      wrap.appendChild(cageDialog);
+    }
+    cageDialog.replaceChildren();
+    cageDialog.appendChild(mkEl("h3","font-size:19px;margin:0 0 9px","田边鸟笼"));
+    var ready=ownedGardenBirds(), current=cageOccupant();
+    cageDialog.appendChild(mkEl("p","margin:0 0 12px;font-size:14px;",ready.length?"从网页里已有的鸟选一只。放入或取出都不扣音符。":"鸟笼是空的。先到网页的花鸟市场买一只鸟，再回来安放。"));
+    var list=mkEl("div","display:grid;gap:8px;");
+    function option(label,id,selected){
+      var b=mkEl("button","padding:8px 10px;border:1px solid #bda470;border-radius:8px;background:#fff;color:#4b3820;text-align:left");
+      b.textContent=label;
+      b.type="button";b.disabled=selected;
+      b.onclick=function(){
+        if(!isAlive())return;
+        try{
+          var k=cageStorageKey();if(!k)return;
+          if(id){
+            if(!ownedGardenBirds().some(function(bird){return bird.id===id;}))return;
+            localStorage.setItem(k,id);
+          }else localStorage.removeItem(k);
+          syncCageBird();
+          cageDialog.close();
+          showToast(id?"已把鸟安放到田边鸟笼":"已从鸟笼取出，仍可在「我的鸟」里查看");
+        }catch(e){showToast("没有保存鸟笼状态，请检查浏览器存储权限");}
+      };
+      list.appendChild(b);
+    }
+    ready.forEach(function(b){option((b.name||b.id)+(current&&current.id===b.id?"（当前在笼中）":""),b.id,Boolean(current&&current.id===b.id));});
+    if(current)option("取出笼中的鸟",null,false);
+    var close=mkEl("button","margin-top:12px;padding:6px 12px;border-radius:8px;border:1px solid #bda470;background:#f3e6c8;color:#4b3820","关闭");
+    close.type="button";close.onclick=function(){cageDialog.close();};
+    cageDialog.appendChild(list);cageDialog.appendChild(close);
+    cageDialog.showModal();
+  }
+  function makeGardenCage(){
+    if(cageGroup)return;
+    var xs=farmPlots.map(function(p){return p.x;}), zs=farmPlots.map(function(p){return p.z;});
+    var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),z0=Math.min.apply(null,zs),z1=Math.max.apply(null,zs);
+    if(courtyardRoot){
+      var farm=courtyardRoot.getObjectByName("farm_base")||courtyardRoot.getObjectByName("farm_base_0");
+      if(farm){
+        var fbox=new T.Box3().setFromObject(farm);
+        if(!fbox.isEmpty()){
+          x0=fbox.min.x;x1=fbox.max.x;z0=fbox.min.z;z1=fbox.max.z;
+        }
+      }
+    }
+    var cx=(x0+x1)/2,cz=(z0+z1)/2;
+    var spots=[[x1+1,cz],[x0-1,cz],[cx,z1+1],[cx,z0-1],[x1+1,z1+0.4],[x0-1,z1+0.4]];
+    var spot=spots.find(function(p){return freeGardenSpot(p[0],p[1],0.52);});
+    if(!spot)return;
+    var group=new T.Group();group.name="sl-farm-birdcage";
+    var wood=new T.MeshStandardMaterial({color:0x77502c,roughness:0.8});
+    var brass=new T.MeshStandardMaterial({color:0xa77530,roughness:0.52,metalness:0.25});
+    var roof=new T.MeshStandardMaterial({color:0x636f48,roughness:0.83});
+    function add(geometry,material,x,y,z,parent){
+      var mesh=new T.Mesh(geometry,material);
+      mesh.position.set(x,y,z);(parent||group).add(mesh);return mesh;
+    }
+    add(new T.CylinderGeometry(.38,.42,.12,16),wood,0,.08,0).castShadow=true;
+    add(new T.CylinderGeometry(.12,.16,.74,12),wood,0,.49,0);
+    add(new T.CylinderGeometry(.39,.42,.09,18),wood,0,.89,0);
+    var bars=new T.CylinderGeometry(.014,.014,.59,6);
+    for(var i=0;i<16;i++){
+      var angle=i*Math.PI/8;
+      add(bars,brass,.36*Math.cos(angle),1.21,.36*Math.sin(angle));
+    }
+    [1.01,1.43].forEach(function(y){
+      var ring=add(new T.TorusGeometry(.36,.025,6,24),brass,0,y,0);ring.rotation.x=Math.PI/2;
+    });
+    add(new T.ConeGeometry(.44,.27,16),roof,0,1.60,0).castShadow=true;
+    add(new T.TorusGeometry(.055,.014,6,12),brass,0,1.79,0);
+    var perch=add(new T.CylinderGeometry(.021,.021,.58,8),wood,0,1.07,0);perch.rotation.z=Math.PI/2;
+    cageBird=new T.Group();
+    var plumage=new T.MeshStandardMaterial({color:0xc49a60,roughness:0.86});
+    var birdBody=add(new T.SphereGeometry(.115,12,10),plumage,0,1.22,0,cageBird);birdBody.scale.set(0.83,1,1.3);
+    add(new T.SphereGeometry(.082,10,8),plumage,0,1.32,.07,cageBird);
+    var beak=add(new T.ConeGeometry(.03,.065,8),brass,0,1.31,.16,cageBird);beak.rotation.x=Math.PI/2;
+    group.add(cageBird);
+    // 单独给笼身一个可点区域，细栅条之间也能点中。
+    var hit=new T.Mesh(new T.CylinderGeometry(.43,.43,.94,14),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));
+    hit.name="sl-farm-birdcage-hit";hit.position.y=1.32;group.add(hit);
+    group.position.set(spot[0]+5.5,grassTopY,spot[1]+2.0);
+    scene.add(group);cageGroup=group;session.cageHit=hit;session.cageGroup=group;
+    /* 避开看山 / 花信使：若与角色距离太近，沿 x 往右推开 */
+    try{
+      var _keep=[];
+      scene.traverse(function(o){
+        if(!o) return;
+        var nm=(o.name||'');
+        if(nm.indexOf('kanshan')>=0 || nm.indexOf('keeper')>=0 || nm.indexOf('KEEPER')>=0){
+          var wp=new T.Vector3(); o.getWorldPosition(wp); _keep.push(wp);
+        }
+      });
+      for(var _guard=0; _guard<12; _guard++){
+        var bad=false;
+        for(var _i=0;_i<_keep.length;_i++){
+          var dx=group.position.x-_keep[_i].x, dz=group.position.z-_keep[_i].z;
+          if(Math.sqrt(dx*dx+dz*dz) < 2.2){ bad=true; break; }
+        }
+        if(!bad) break;
+        group.position.x += 1.6;
+      }
+      group.updateMatrixWorld(true);
+    }catch(e){ }
+    
+    group.updateMatrixWorld(true);
+    cageBtn.hidden=false;syncCageBird();
+  }
+  function freeGardenSpot(x,z,r){
+    if(Math.abs(x)>BOUND-r||Math.abs(z)>BOUND-r)return false;
+    if(waterBounds&&x>waterBounds.min.x-r&&x<waterBounds.max.x+r&&z>waterBounds.min.z-r&&z<waterBounds.max.z+r)return false;
+    return !gardenObstacles.some(function(c){return x>c.x0-r&&x<c.x1+r&&z>c.z0-r&&z<c.z1+r;});
   }
   function blockedAt(x,z){
     for(var i=0;i<colliders.length;i++){
@@ -12027,6 +12172,10 @@ function mountScene(session){
   zoneLabel.className="sl-g3d-badge sl-zone-3d";
   topBar.appendChild(zoneLabel);
   topBar.appendChild(countBadge);
+  var cageBtn=mkEl("button","", "鸟笼");
+  cageBtn.type="button";cageBtn.className="sl-g3d-pill";cageBtn.id="sl-g3d-cage";cageBtn.hidden=true;
+  cageBtn.onclick=openGardenCage;
+  topBar.appendChild(cageBtn);
   wrap.appendChild(topBar);
 
   var pad=mkEl("div","");pad.id="sl-g3d-pad";
@@ -12080,7 +12229,8 @@ function mountScene(session){
   var followMode="flower"; /* "flower" 或 "hero" */
 
   function isAlive(){
-    if(session.disposed||!isScopeValid(session.scope)){
+    if(session.disposed||activeSession!==session)return false;
+    if(!isScopeValid(session.scope)){
       closeGarden3D({fromModeChange:true});
       return false;
     }
@@ -12233,6 +12383,7 @@ function mountScene(session){
   (function loadCourtyardGLB(){
     var src=customAssetSource||window.__SHILV_GARDEN3D_GLB__||window.__YHW_GLB__;
     if(!src||!T.GLTFLoader){
+      makeGardenCage();
       rebuildFlowers(session.opts.focusId);
       return;
     }
@@ -12337,12 +12488,21 @@ function mountScene(session){
       session.glbLoaded=true;
       session.grassTopY=grassTopY;
       session.farmPlots=farmPlots;
+      courtyardRoot=root;
+      var water=new T.Box3();
+      root.traverse(function(obj){if(obj.isMesh&&/^(pond|pondSeg[0-9]*)$/.test(obj.name))water.union(new T.Box3().setFromObject(obj));});
+      if(!water.isEmpty())waterBounds=water;
+      // 只用障碍盒筛选鸟笼／躲藏位置，不改变原先角色走路手感。
+      buildColliders(root);
+      gardenObstacles=colliders.slice();colliders.length=0;
+      makeGardenCage();
 
       rebuildFlowers(session.opts.focusId);
     }
     function onParseError(){
       if(session.disposed||!isScopeValid(session.scope))return;
       session.glbLoaded=false;
+      makeGardenCage();
       rebuildFlowers(session.opts.focusId);
     }
 
@@ -12354,6 +12514,7 @@ function mountScene(session){
       }else if(typeof src==="string"){
         loader.parse(decodeBase64ToArrayBuffer(src),"",onParsed,onParseError);
       }else{
+        makeGardenCage();
         rebuildFlowers(session.opts.focusId);
       }
     }catch(e){
@@ -12401,26 +12562,50 @@ function mountScene(session){
       dragInfo.ly=ev.clientY;
     }
   }
+  function relocateKanshan(){
+    var x=hero.position.x,z=hero.position.z, start=Math.random()*Math.PI*2;
+    for(var i=0;i<24;i++){
+      var a=start+i*Math.PI/4,r=i<8?2.45:i<16?3.35:1.65;
+      var nx=x+Math.cos(a)*r,nz=z+Math.sin(a)*r;
+      if(!freeGardenSpot(nx,nz,.35))continue;
+      if(cageGroup&&Math.hypot(nx-cageGroup.position.x,nz-cageGroup.position.z)<.9)continue;
+      // 选镜头可看见的空地，避免传到墙后或场景外。
+      var pos=new T.Vector3(nx,grassTopY+0.8,nz);
+      var ndc=pos.clone().project(cam);
+      if(Math.abs(ndc.x)>.82||Math.abs(ndc.y)>.78||Math.abs(ndc.z)>1)continue;
+      if(courtyardRoot){
+        var sight=new T.Raycaster(cam.position,pos.clone().sub(cam.position).normalize(),0,cam.position.distanceTo(pos)-.15);
+        if(sight.intersectObject(courtyardRoot,true).some(function(h){return h.object!==pondMesh;}))continue;
+      }
+      heroTarget=null;
+      hero.position.set(nx,grassTopY,nz);hero.updateMatrixWorld(true);
+      return;
+    }
+  }
   function handleTapKanshan(){
-    if(!isAlive())return;
+    if(!isAlive()||hideSeekBusy||hideSeekComplete)return;
+    var t=performance.now();
+    if(t-lastHideTap<350)return;
+    lastHideTap=t;
     session.hideSeekHits=Math.min(5,(session.hideSeekHits||0)+1);
     hero.userData.hideSeekPulse=1;
     if(session.hideSeekHits<5){
+      relocateKanshan();
       showToast("找到看山 "+session.hideSeekHits+" / 5");return;
     }
-    if(hideSeekBusy)return;
-    hideSeekBusy=true;
-    showToast("找到看山 5 / 5，躲猫猫完成");
     if(!window.__SL_ECON__||typeof window.__SL_ECON__.hideSeek!=="function"){
-      hideSeekBusy=false;showToast("音符账户还没准备好，请稍后再点一次看山");return;
+      showToast("音符账户还没准备好，请稍后再点一次看山");return;
     }
+    hideSeekBusy=true;
     var token=captureScope();
-    window.__SL_ECON__.hideSeek(token).then(function(result){
+    Promise.resolve().then(function(){return window.__SL_ECON__.hideSeek(token);}).then(function(result){
       hideSeekBusy=false;
-      if(result===null&&isAlive())showToast("这次奖励没有保存，请再点一次看山");
+      if(!isAlive())return;
+      if(result==null){showToast("这次奖励没有保存，请再点一次看山");return;}
+      hideSeekComplete=true;
+      showToast("找到看山 5 / 5，躲猫猫完成");
     },function(){
-      hideSeekBusy=false;
-      if(isAlive())showToast("这次奖励没有保存，请再点一次看山");
+      hideSeekBusy=false;if(isAlive())showToast("这次奖励没有保存，请再点一次看山");
     });
   }
   function handleTapScene(clientX,clientY){
@@ -12429,19 +12614,29 @@ function mountScene(session){
     pointerNdc.x=((clientX-rect.left)/rect.width)*2-1;
     pointerNdc.y=-((clientY-rect.top)/rect.height)*2+1;
     raycaster.setFromCamera(pointerNdc,cam);
-    if(session.heroHit&&raycaster.intersectObject(session.heroHit,false).length){
-      handleTapKanshan();return;
-    }
-    var hits=raycaster.intersectObjects(flowerMeshes,true);
+    // 用角色实际模型命中，不再用可穿过角色边缘的大透明球抢走花朵点击。
+    var heroHits=raycaster.intersectObject(hero,true);
+    var flowerHits=raycaster.intersectObjects(flowerMeshes,true);
+    var cageHits=session.cageHit?raycaster.intersectObject(session.cageHit,false):[];
+    var hits=heroHits.slice(0,1).map(function(h){return [h,"hero"];});
+    if(flowerHits.length)hits.push([flowerHits[0],"flower"]);
+    if(cageHits.length)hits.push([cageHits[0],"cage"]);
+    hits.sort(function(a,b){return a[0].distance-b[0].distance;});
     if(!hits.length)return;
-    var node=hits[0].object;
-    while(node&&node.parent&&!node.userData.flower)node=node.parent;
-    if(node&&node.userData&&node.userData.flower){
-      selectFlowerMesh(node,true);
+    var winner=hits[0],kind=winner[1];
+    if(kind!=="flower"&&courtyardRoot){
+      var wall=raycaster.intersectObject(courtyardRoot,true).find(function(h){return h.object!==pondMesh;});
+      if(wall&&wall.distance+.07<winner[0].distance)return;
     }
+    if(kind==="hero"){handleTapKanshan();return;}
+    if(kind==="cage"){openGardenCage();return;}
+    var node=winner[0].object;
+    while(node&&node.parent&&!node.userData.flower)node=node.parent;
+    if(node&&node.userData&&node.userData.flower)selectFlowerMesh(node,true);
   }
   function onWinPointerUp(ev){
-    var wasTap=(dragInfo&&dragInfo.id===ev.pointerId&&dragInfo.moved<9&&ev.target===renderer.domElement);
+    var wasTap=(dragInfo&&dragInfo.id===ev.pointerId&&dragInfo.moved<9&&
+      Math.hypot(ev.clientX-dragInfo.sx,ev.clientY-dragInfo.sy)<9&&ev.target===renderer.domElement);
     activePointers.delete(ev.pointerId);
     if(activePointers.size<2)pinchDist=0;
     if(dragInfo&&dragInfo.id===ev.pointerId)dragInfo=null;
@@ -12458,7 +12653,7 @@ function mountScene(session){
     orbit.dist=Math.max(6.5,Math.min(28,orbit.dist+ev.deltaY*0.015));
   }
   function onKeyDown(ev){
-    if(!isAlive())return;
+    if(!isAlive()||cageDialog?.open)return;
     keyState[ev.keyCode]=1;
     if(ev.keyCode===87||ev.keyCode===83||ev.keyCode===65||ev.keyCode===68||ev.keyCode===37||ev.keyCode===38||ev.keyCode===39||ev.keyCode===40){
       heroTarget=null;
@@ -12466,7 +12661,7 @@ function mountScene(session){
     }
     if(ev.keyCode===27){
       /* ESC 关闭 3D（若顶层已有播放/花语弹窗，让上层弹窗先处理） */
-      if(!document.getElementById("yhw-play-mask")&&!document.getElementById("sl-story-mask")){
+      if(!cageDialog?.open&&!document.getElementById("yhw-play-mask")&&!document.getElementById("sl-story-mask")){
         closeGarden3D({fromModeChange:false,returnToYard:false});
       }
     }
@@ -15569,7 +15764,7 @@ html[data-mode="elder"] #yhw-yard .sl-lamp-actions button,html[data-mode="elder"
 (function () {
   'use strict';
   const base = 'sl_econ_v1';
-  const opening = 30, depositCost = 6, expandCost = 20, scoreCost = 4;
+  const opening = 200, depositCost = 6, expandCost = 20, scoreCost = 4;
   const badge = '会客亭 · 十题全对';
   const $ = id => document.getElementById(id);
   const scope = () => window.__SHILV_CAPTURE_SCOPE__?.();
@@ -15665,6 +15860,10 @@ html[data-mode="elder"] #yhw-yard .sl-lamp-actions button,html[data-mode="elder"
   function sign() {
     return change(d=>{
       if(normDay(d.lastSign)===day()) return;
+      // 首次到访的 200 已包含当天开场额度，不再叠加签到 5。
+      if(localStorage.getItem(key(base))===null){
+        d.lastSign=day();d.streak=1;return '';
+      }
       d.streak=normDay(d.lastSign)===day(-1)?d.streak+1:1;
       d.lastSign=day(); enter(d,5,'今日来访');
       return '今日来访，收到 5 音符';
@@ -18438,19 +18637,20 @@ body.sl-duet-only .sl-duet-hide-keys{ display:none !important; }
 /* ===== SHILV_ECON_EXT · 在不改动原货币模块的前提下，补一层"流水 + 防守 + 价格表" ===== */
 (function(){
   var KEY='sl_econ_v1';
+  function walletKey(){return window.__SHILV_STORE_KEY__?.(KEY)||KEY;}
   var PRICE={ expand:20, expandGain:4, deposit:6, archive:3, poemWin:20, qin:6, water:1, fert:1, gift:8, duet:10 };
 
   function read(){
-    var d={notes:30, storage:[], album:[], cap:8, badges:[], log:[], lastQin:'', waterDay:'', streak:0, lastSign:'', listenAt:0};
+    var d={notes:200, storage:[], album:[], cap:8, badges:[], log:[], lastQin:'', waterDay:'', streak:0, lastSign:'', listenAt:0};
     try{
-      var o=JSON.parse(localStorage.getItem(KEY)||'{}')||{};
-      for(var k in d) if(o[k]!==undefined) d[k]=o[k];
+      var o=JSON.parse(localStorage.getItem(walletKey())||'{}');
+      if(o&&typeof o==='object'&&!Array.isArray(o))d=Object.assign(d,o);
       if(!Array.isArray(d.storage)) d.storage=[];
       if(!Array.isArray(d.album)) d.album=[];
       if(!Array.isArray(d.badges)) d.badges=[];
       if(!Array.isArray(d.log)) d.log=[];
     }catch(e){}
-    if(typeof d.notes!=='number'||!isFinite(d.notes)) d.notes=30;
+    if(typeof d.notes!=='number'||!isFinite(d.notes)) d.notes=200;
     d.notes=Math.max(0,Math.round(d.notes));
     return d;
   }
@@ -18458,7 +18658,7 @@ body.sl-duet-only .sl-duet-hide-keys{ display:none !important; }
     d.notes=Math.max(0,Math.round(d.notes));
     if(d.storage.length>d.cap) d.storage=d.storage.slice(0,d.cap);
     if(d.log.length>30) d.log=d.log.slice(-30);
-    try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){}
+    try{ localStorage.setItem(walletKey(), JSON.stringify(d)); }catch(e){}
     try{
       var old=window.__SL_ECON__;
       if(old && old.get){ var st=old.get(); if(st) st.notes=d.notes; }
@@ -19390,7 +19590,7 @@ body.sl-desk #sl-petal, html.sl-desk #sl-petal{ display:block; }
   window.__SL_MKT3__ = 1;
 
   var T = {
-    tab: '\ud83c\udfbc \u5408\u594f\u00b7\u62cd\u5356',
+    tab: '\ud83c\udfbc \u8c31\u66f2\u5de5\u4f5c\u574a', tabAuc: '\ud83c\udfdb \u62cd\u5356\u884c',
     duet: '\u53cc\u82b1\u5408\u594f',
     auction: '\u62cd\u5356\u884c',
     pickA: '\u4e3b\u65cb\u5f8b',
@@ -19513,8 +19713,8 @@ body.sl-desk #sl-petal, html.sl-desk #sl-petal{ display:block; }
         '<button data-bid="' + L.id + '">' + T.bid + ' +5</button></div>';
     }).join('');
 
-    return '<div class="sl3v-h">\ud83c\udfbc ' + T.duet + '</div>' + duet +
-      '<div class="sl3v-h">\ud83c\udfdb ' + T.auction + '</div>' + auc;
+    return '<div data-sec="duet">' + '<div class="sl3v-h">\ud83c\udfbc ' + T.duet + '</div>' + duet + '</div>' +
+      '<div data-sec="auc">' + '<div class="sl3v-h">\ud83c\udfdb ' + T.auction + '</div>' + auc + '</div>';
   }
 
   function bind(card) {
@@ -19589,7 +19789,7 @@ body.sl-desk #sl-petal, html.sl-desk #sl-petal{ display:block; }
     if (b) b.textContent = '\ud83c\udfb5 ' + bal();
   }
 
-  function open() {
+  function open(mode) {
     var bar = document.getElementById('sl3v');
     if (!bar) {
       bar = document.createElement('div');
@@ -19605,6 +19805,12 @@ body.sl-desk #sl-petal, html.sl-desk #sl-petal{ display:block; }
     body.innerHTML = cardHTML();
     bind(body);
     bar.querySelector('#sl3v-bal').textContent = '\ud83c\udfb5 ' + bal();
+    var mode2 = mode || 'duet';
+    body.querySelectorAll('[data-sec]').forEach(function(sec){
+      sec.style.display = (sec.getAttribute('data-sec') === (mode2 === 'auc' ? 'auc' : 'duet')) ? '' : 'none';
+    });
+    var h3 = bar.querySelector('#sl3v-head h3');
+    if(h3) h3.textContent = (mode2 === 'auc' ? T.tabAuc : T.tab);
     bar.classList.add('on');
   }
   function close() { var b = document.getElementById('sl3v'); if (b) b.classList.remove('on'); }
@@ -19613,12 +19819,18 @@ body.sl-desk #sl-petal, html.sl-desk #sl-petal{ display:block; }
   function injectTab() {
     var tabs = document.getElementById('sl2-tabs');
     if (!tabs || tabs.querySelector('[data-sl3v]')) return;
-    var btn = document.createElement('button');
-    btn.setAttribute('data-sl3v', '1');
-    btn.type = 'button';
-    btn.textContent = T.tab;
-    btn.onclick = function (ev) { ev.stopPropagation(); open(); };
-    tabs.appendChild(btn);
+    var b1 = document.createElement('button');
+    b1.setAttribute('data-sl3v', 'duet');
+    b1.type = 'button';
+    b1.textContent = T.tab;
+    b1.onclick = function (ev) { ev.stopPropagation(); open('duet'); };
+    tabs.appendChild(b1);
+    var b2 = document.createElement('button');
+    b2.setAttribute('data-sl3v', 'auc');
+    b2.type = 'button';
+    b2.textContent = T.tabAuc;
+    b2.onclick = function (ev) { ev.stopPropagation(); open('auc'); };
+    tabs.appendChild(b2);
   }
   setInterval(injectTab, 200);
   try{
@@ -20003,6 +20215,872 @@ body.sl-desk #sl-petal, html.sl-desk #sl-petal{ display:block; }
     new MutationObserver(decorate).observe(document.body, { childList: true, subtree: true });
   } catch (e) { }
   window.__SL_ART_DECORATE__ = decorate;
+})();
+
+</script>
+
+<script>
+/* ===== SHILV_BIRD_PLAY · 点笼子里的鸟：唱歌 + 跳一下 + 飘音符 ===== */
+(function () {
+  if (window.__SL_BP__) return;
+  window.__SL_BP__ = 1;
+
+  var CHIRP = [0, 2, 4, 7, 9];
+  var last = 0;
+
+  function sing(seed) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = sing.ctx || (sing.ctx = new AC());
+      var t0 = ctx.currentTime;
+      var base = 72 + (seed % 5);
+      for (var i = 0; i < 5; i++) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        var midi = base + CHIRP[(seed + i) % 5] + (i > 2 ? 2 : 0);
+        o.frequency.setValueAtTime(440 * Math.pow(2, (midi - 69) / 12), t0 + i * 0.13);
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.13);
+        g.gain.exponentialRampToValueAtTime(0.14, t0 + i * 0.13 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.13 + 0.16);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t0 + i * 0.13); o.stop(t0 + i * 0.13 + 0.18);
+      }
+    } catch (e) { }
+  }
+
+  function floatNote(x, y) {
+    var d = document.createElement('div');
+    d.textContent = ['♪', '♫', '♬'][Math.floor(Math.random() * 3)];
+    d.style.cssText = 'position:fixed;left:' + x + 'px;top:' + y + 'px;z-index:99999;' +
+      'pointer-events:none;font-size:22px;color:#8B6FBF;font-weight:700;' +
+      'transition:transform 1.1s ease-out,opacity 1.1s ease-out;';
+    document.body.appendChild(d);
+    requestAnimationFrame(function () {
+      d.style.transform = 'translate(' + (Math.random() * 40 - 20) + 'px,-70px) rotate(' +
+        (Math.random() * 30 - 15) + 'deg)';
+      d.style.opacity = '0';
+    });
+    setTimeout(function () { d.remove(); }, 1200);
+  }
+
+  var hop = 0;
+
+  function loop() {
+    var T = window.THREE, ses = window.__SHILV_SESSION__;
+    if (T && ses && ses.cageGroup) {
+      var g = ses.cageGroup;
+      /* 找到笼里那只鸟（名字或 userData 标记） */
+      g.traverse(function (o) {
+        if (o.userData && o.userData.__cageBird) {
+          if (hop > 0) {
+            o.position.y += Math.sin((1 - hop) * Math.PI) * 0.06;
+            hop = Math.max(0, hop - 0.03);
+          }
+        }
+      });
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function hook() {
+    var T = window.THREE, ses = window.__SHILV_SESSION__;
+    if (!T || !ses || !ses.cam || !ses.cageGroup) return false;
+    var canvas = document.querySelector('canvas');
+    if (!canvas || canvas.__slBirdBound) return true;
+    canvas.__slBirdBound = 1;
+
+    canvas.addEventListener('pointerdown', function (ev) {
+      var T2 = window.THREE, s2 = window.__SHILV_SESSION__;
+      if (!T2 || !s2 || !s2.cam || !s2.cageGroup) return;
+      try {
+        var rect = canvas.getBoundingClientRect();
+        var ndc = new T2.Vector2(
+          ((ev.clientX - rect.left) / rect.width) * 2 - 1,
+          -((ev.clientY - rect.top) / rect.height) * 2 + 1
+        );
+        var ray = new T2.Raycaster();
+        ray.setFromCamera(ndc, s2.cam);
+        var hits = ray.intersectObject(s2.cageGroup, true);
+        if (!hits || !hits.length) return;
+        var now = Date.now();
+        if (now - last < 600) return;
+        last = now;
+        sing(Math.floor(now / 1000) % 97);
+        hop = 1;
+        floatNote(ev.clientX, ev.clientY);
+      } catch (e) { }
+    }, true);
+    return true;
+  }
+
+  var tries = 0;
+  var iv = setInterval(function () {
+    if (hook() || ++tries > 300) clearInterval(iv);
+  }, 800);
+
+  loop();
+  window.__SL_BIRD_SING__ = sing;
+})();
+
+</script>
+
+<script>
+/* ===== SHILV_BIRD_PLAY2 · 鸟的四项互动：说话 / 喂食 / 飞一圈 / 停肩 ===== */
+(function () {
+  if (window.__SL_BP2__) return;
+  window.__SL_BP2__ = 1;
+
+  var CHIRP = [0, 2, 4, 7, 9];
+  var downAt = 0, lastAct = 0;
+
+  function econ() { return window.__SL_ECON_EXT__ || window.__SL_ECON__ || null; }
+  function spend(n, why) {
+    try { var e = econ(); if (e && e.spend) return e.spend(n, why); } catch (x) { }
+    return { ok: true };
+  }
+  function birds() { try { return JSON.parse(localStorage.getItem('yhw_birds') || '[]'); } catch (e) { return []; } }
+  function saveBirds(a) { try { localStorage.setItem('yhw_birds', JSON.stringify(a)); } catch (e) { } }
+
+  function chirp(seed) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = chirp.ctx || (chirp.ctx = new AC());
+      var t0 = ctx.currentTime, base = 72 + (seed % 5);
+      for (var i = 0; i < 5; i++) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        var m = base + CHIRP[(seed + i) % 5] + (i > 2 ? 2 : 0);
+        o.frequency.setValueAtTime(440 * Math.pow(2, (m - 69) / 12), t0 + i * 0.13);
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.13);
+        g.gain.exponentialRampToValueAtTime(0.14, t0 + i * 0.13 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.13 + 0.16);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t0 + i * 0.13); o.stop(t0 + i * 0.13 + 0.18);
+      }
+    } catch (e) { }
+  }
+
+  function say(text) {
+    try {
+      if (!window.speechSynthesis || !text) return;
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN'; u.rate = 0.95; u.pitch = 1.35;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (e) { }
+  }
+
+  function toast(t) {
+    var d = document.createElement('div');
+    d.textContent = t;
+    d.style.cssText = 'position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:100030;' +
+      'padding:9px 16px;border-radius:999px;background:rgba(61,58,53,.92);color:#fff;' +
+      'font-size:12.5px;font-family:inherit;pointer-events:none';
+    document.body.appendChild(d);
+    setTimeout(function () { d.remove(); }, 1700);
+  }
+
+  var state = { hop: 0, fly: 0, side: 0, ret: null };
+
+  function cageBird() {
+    var ses = window.__SHILV_SESSION__;
+    if (!ses || !ses.cageGroup) return null;
+    var found = null;
+    ses.cageGroup.traverse(function (o) {
+      if (!found && o.userData && o.userData.__cageBird) found = o;
+    });
+    return found;
+  }
+
+  function flyOut() {
+    var b = cageBird();
+    if (!b) return;
+    state.fly = 1; state.side = 1;
+    var n = 0;
+    state.trail = setInterval(function () {
+      var b = cageBird(); if (!b) return;
+      var v = new window.THREE.Vector3();
+      b.getWorldPosition(v);
+      var px = (Math.random() * 0.6 + 0.2) * window.innerWidth;
+      floatNote(px, window.innerHeight * 0.5);
+      if (++n > 10) clearInterval(state.trail);
+    }, 260);
+    state.ret = setTimeout(function () {
+      state.fly = 0; state.side = 0;
+      if (state.trail) clearInterval(state.trail);
+    }, 3200);
+    toast('🕊 鸟在笼里绕圈飞');
+  }
+
+  function feed() {
+    var arr = birds();
+    if (!arr.length) { toast('还没有鸟'); return; }
+    var r = spend(5, '喂鸟');
+    if (!r.ok) { toast('音符不够，还差 ' + (r.need || 0)); return; }
+    arr[0].mood = Math.min(100, (arr[0].mood == null ? 100 : arr[0].mood) + 20);
+    saveBirds(arr);
+    state.hop = 2;
+    chirp(Date.now() % 89);
+    toast('🍚 喂食成功 · 心情 +20');
+  }
+
+  function act(ev) {
+    var T = window.THREE, ses = window.__SHILV_SESSION__;
+    if (!T || !ses || !ses.cam || !ses.cageGroup) return false;
+    try {
+      var canvas = ev.currentTarget;
+      var rect = canvas.getBoundingClientRect();
+      var ndc = new T.Vector2(
+        ((ev.clientX - rect.left) / rect.width) * 2 - 1,
+        -((ev.clientY - rect.top) / rect.height) * 2 + 1
+      );
+      var ray = new T.Raycaster();
+      ray.setFromCamera(ndc, ses.cam);
+      var hits = ray.intersectObject(ses.cageGroup, true);
+      return hits && hits.length > 0;
+    } catch (e) { return false; }
+  }
+
+  function hook() {
+    var canvas = document.querySelector('canvas');
+    if (!canvas || canvas.__slBp2) return !!canvas;
+    canvas.__slBp2 = 1;
+
+    canvas.addEventListener('pointerdown', function (ev) {
+      if (!act(ev)) return;
+      downAt = Date.now();
+    }, true);
+
+    canvas.addEventListener('pointerup', function (ev) {
+      if (!downAt) return;
+      var dur = Date.now() - downAt;
+      downAt = 0;
+      if (!act(ev)) return;
+      var now = Date.now();
+      if (now - lastAct < 500) return;
+      lastAct = now;
+
+      if (dur > 650) { flyOut(); return; }
+
+      var arr = birds();
+      var phrases = (arr[0] && arr[0].learnedPhrases) || [];
+      chirp(Math.floor(now / 1000) % 97);
+      state.hop = 1;
+      if (phrases.length) {
+        say(phrases[Math.floor(Math.random() * phrases.length)]);
+        toast('🐦 鸟在说：' + phrases[0]);
+      }
+    }, true);
+
+    canvas.addEventListener('dblclick', function (ev) {
+      if (!act(ev)) return;
+      feed();
+    }, true);
+
+    return true;
+  }
+
+  function loop() {
+    var T = window.THREE, ses = window.__SHILV_SESSION__;
+    if (T && ses && ses.cageGroup) {
+      var b = cageBird();
+      if (b) {
+        var baseY = b.userData.__baseY;
+        if (baseY === undefined) { baseY = b.position.y; b.userData.__baseY = baseY; }
+        var t = performance.now();
+
+        if (state.hop > 0) {
+          b.position.y = baseY + Math.abs(Math.sin(t / 160)) * 0.07;
+          state.hop = Math.max(0, state.hop - 0.02);
+        } else if (state.fly > 0) {
+          var a = t / 260;
+          b.position.x = Math.cos(a) * 0.3;
+          b.position.z = Math.sin(a) * 0.3;
+          b.position.y = baseY + 0.12 + Math.sin(a * 2.4) * 0.05;
+          b.rotation.y = a + Math.PI / 2;
+          b.scale.setScalar(1 + Math.sin(a * 3) * 0.06);
+        } else {
+          b.position.y += (baseY - b.position.y) * 0.12;
+          b.position.x += (0 - b.position.x) * 0.1;
+          b.position.z += (0 - b.position.z) * 0.1;
+        }
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  var tries = 0;
+  var iv = setInterval(function () {
+    if (hook() || ++tries > 300) clearInterval(iv);
+  }, 800);
+
+  loop();
+  window.__SL_BIRD_FEED__ = feed;
+  window.__SL_BIRD_FLY__ = flyOut;
+})();
+
+</script>
+
+<script>
+/* ===== SHILV_CAGE_UI · 在「田边鸟笼」面板里加三个互动按钮 ===== */
+(function () {
+  if (window.__SL_CUI__) return;
+  window.__SL_CUI__ = 1;
+
+  function sing() {
+    if (window.__SL_BIRD_SING__) return window.__SL_BIRD_SING__(Date.now() % 97);
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var ctx = sing.ctx || (sing.ctx = new AC());
+      var t0 = ctx.currentTime, sc = [0, 2, 4, 7, 9];
+      for (var i = 0; i < 5; i++) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(440 * Math.pow(2, (72 + sc[i % 5] - 69) / 12), t0 + i * 0.13);
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.13);
+        g.gain.exponentialRampToValueAtTime(0.14, t0 + i * 0.13 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.13 + 0.16);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t0 + i * 0.13); o.stop(t0 + i * 0.13 + 0.18);
+      }
+    } catch (e) { }
+  }
+
+  function btn(txt) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = txt;
+    b.style.cssText = 'display:block;width:100%;margin-top:8px;padding:10px 12px;' +
+      'border-radius:12px;border:1px solid #c5a66b;background:#fff;color:#423522;' +
+      'font-family:inherit;font-size:13px;cursor:pointer;text-align:left';
+    return b;
+  }
+
+  function inject() {
+    var dlg = document.querySelector('dialog[aria-label="田边鸟笼"]');
+    if (!dlg || dlg.querySelector('[data-sl-cui]')) return;
+    var closeBtn = null;
+    dlg.querySelectorAll('button').forEach(function (b) {
+      if ((b.textContent || '').indexOf('关闭') >= 0) closeBtn = b;
+    });
+
+    var wrap = document.createElement('div');
+    wrap.setAttribute('data-sl-cui', '1');
+    wrap.style.cssText = 'margin-top:14px;border-top:1px dashed #d8c8a0;padding-top:10px';
+
+    var b1 = btn('🐦 让它唱一声');
+    b1.onclick = function () { sing(); };
+
+    var b2 = btn('🍚 喂食（−5 音符 · 心情 +20）');
+    b2.onclick = function () {
+      if (window.__SL_BIRD_FEED__) window.__SL_BIRD_FEED__();
+      else alert('喂食功能未就绪');
+    };
+
+    var b3 = btn('🪶 摸摸它（看看心情）');
+    b3.onclick = function () {
+      try {
+        var arr = JSON.parse(localStorage.getItem('yhw_birds') || '[]');
+        var mood = arr.length ? (arr[0].mood == null ? 100 : arr[0].mood) : 100;
+        var name = arr.length ? (arr[0].name || arr[0].id || '鸟') : '鸟';
+        var hearts = document.createElement('div');
+        hearts.textContent = '❤️ ❤️ ❤️';
+        hearts.style.cssText = 'position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);' +
+          'z-index:100030;font-size:26px;pointer-events:none;transition:transform 1.2s ease,opacity 1.2s ease';
+        document.body.appendChild(hearts);
+        requestAnimationFrame(function () {
+          hearts.style.transform = 'translate(-50%,-180%) scale(1.4)';
+          hearts.style.opacity = '0';
+        });
+        setTimeout(function () { hearts.remove(); }, 1300);
+        if (window.__SL_BIRD_SING__) window.__SL_BIRD_SING__(Date.now() % 97);
+        var d = document.createElement('div');
+        d.textContent = name + ' · 心情 ' + mood + (mood < 30 ? '（有点蔫，喂点食吧）' : '（很精神）');
+        d.style.cssText = 'position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:100030;' +
+          'padding:9px 16px;border-radius:999px;background:rgba(61,58,53,.92);color:#fff;' +
+          'font-size:12.5px;font-family:inherit;pointer-events:none';
+        document.body.appendChild(d);
+        setTimeout(function () { d.remove(); }, 2000);
+      } catch (e) {
+        alert('读取鸟的心情失败');
+      }
+    };
+
+    wrap.appendChild(b1); wrap.appendChild(b2); wrap.appendChild(b3);
+    if (closeBtn && closeBtn.parentElement === dlg) dlg.insertBefore(wrap, closeBtn);
+    else dlg.appendChild(wrap);
+  }
+
+  setInterval(inject, 500);
+  try { new MutationObserver(inject).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
+})();
+
+</script>
+
+<script>
+/* ===== SHILV_FLY_REAL · 真的飞出笼子绕院子一圈再回来 ===== */
+(function () {
+  if (window.__SL_FLYREAL__) return;
+  window.__SL_FLYREAL__ = 1;
+
+  var flying = false;
+
+  function findBird() {
+    var ses = window.__SHILV_SESSION__;
+    if (!ses || !ses.cageGroup) return null;
+    var found = null;
+    ses.cageGroup.traverse(function (o) {
+      if (!found && o.userData && o.userData.__cageBird) found = o;
+    });
+    return found;
+  }
+
+  function toast(t) {
+    var d = document.createElement('div');
+    d.textContent = t;
+    d.style.cssText = 'position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:100030;' +
+      'padding:9px 16px;border-radius:999px;background:rgba(61,58,53,.92);color:#fff;' +
+      'font-size:12.5px;font-family:inherit;pointer-events:none';
+    document.body.appendChild(d);
+    setTimeout(function () { d.remove(); }, 1600);
+  }
+
+  function realFly() {
+    var T = window.THREE, ses = window.__SHILV_SESSION__;
+    if (!T || !ses || !ses.scene || !ses.cageGroup) { toast('3D 场景还没准备好'); return; }
+    if (flying) return;
+
+    var bird = findBird();
+    if (!bird) { toast('笼子里还没有鸟'); return; }
+
+    flying = true;
+
+    /* ① 提到场景根节点：保留世界坐标，脱开笼子的局部空间 */
+    ses.scene.attach(bird);
+
+    var start = bird.position.clone();
+    var t0 = performance.now();
+    var DUR = 4200;
+    var center = new T.Vector3(0, start.y, 0);
+    try {
+      if (ses.hero && ses.hero.position) center.set(ses.hero.position.x, start.y, ses.hero.position.z);
+    } catch (e) { }
+
+    toast('🕊 鸟飞出来了');
+
+    function step() {
+      var t = (performance.now() - t0) / DUR;
+      if (t >= 1) {
+        /* ② 放回笼子：cageGroup.attach 会自动换算回局部坐标 */
+        try { ses.cageGroup.attach(bird); } catch (e) { ses.scene.add(bird); }
+        bird.scale.setScalar(1);
+        flying = false;
+        toast('🕊 鸟回笼了');
+        return;
+      }
+      var a = t * Math.PI * 2;
+      var r = 2.6 + Math.sin(t * Math.PI) * 1.2;
+      bird.position.x = center.x + Math.cos(a) * r;
+      bird.position.z = center.z + Math.sin(a) * r;
+      bird.position.y = start.y + 1.1 + Math.sin(a * 2) * 0.35;
+      bird.rotation.y = a + Math.PI / 2;
+      bird.rotation.z = Math.sin(a * 2) * 0.15;
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* 覆盖面板按钮指向的函数 */
+  window.__SL_BIRD_FLY__ = realFly;
+  setInterval(function () { window.__SL_BIRD_FLY__ = realFly; }, 1500);
+})();
+
+</script>
+
+<script>
+/* ===== SHILV_CAGE_MORE · 再加三个小鸟互动 ===== */
+(function () {
+  if (window.__SL_CMORE__) return;
+  window.__SL_CMORE__ = 1;
+
+  function toasts(t) {
+    var d = document.createElement('div');
+    d.textContent = t;
+    d.style.cssText = 'position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:100030;' +
+      'padding:9px 16px;border-radius:999px;background:rgba(61,58,53,.92);color:#fff;font-size:12.5px;' +
+      'font-family:inherit;pointer-events:none';
+    document.body.appendChild(d);
+    setTimeout(function () { d.remove(); }, 1700);
+  }
+
+  function floatTxt(txt, size, color) {
+    var d = document.createElement('div');
+    d.textContent = txt;
+    d.style.cssText = 'position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);z-index:100030;' +
+      'font-size:' + (size || 22) + 'px;color:' + (color || '#8B6FBF') + ';font-weight:700;' +
+      'pointer-events:none;transition:transform 1.4s ease,opacity 1.4s ease';
+    document.body.appendChild(d);
+    requestAnimationFrame(function () {
+      d.style.transform = 'translate(-50%,-150%) scale(1.25)';
+      d.style.opacity = '0';
+    });
+    setTimeout(function () { d.remove(); }, 1500);
+  }
+
+  function notes(seq) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var ctx = notes.ctx || (notes.ctx = new AC());
+      var t0 = ctx.currentTime;
+      seq.forEach(function (m, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.16);
+        g.gain.exponentialRampToValueAtTime(0.14, t0 + i * 0.16 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.16 + 0.2);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t0 + i * 0.16); o.stop(t0 + i * 0.16 + 0.22);
+      });
+    } catch (e) { }
+  }
+
+  function btn(t) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = t;
+    b.style.cssText = 'display:block;width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;' +
+      'border:1px solid #c5a66b;background:#fff;color:#423522;font-family:inherit;font-size:13px;' +
+      'cursor:pointer;text-align:left';
+    return b;
+  }
+
+  function inject() {
+    var dlg = document.querySelector('dialog[aria-label="田边鸟笼"]');
+    if (!dlg || dlg.querySelector('[data-sl-cmore]')) return;
+    var anchor = dlg.querySelector('[data-sl-cui]');
+    var wrap = document.createElement('div');
+    wrap.setAttribute('data-sl-cmore', '1');
+    wrap.style.cssText = 'margin-top:8px';
+
+    var b1 = btn('🎵 教它哼一段');
+    b1.onclick = function () {
+      var seq = [72, 74, 76, 79, 81];
+      notes(seq);
+      toasts('🎵 你在教它：宫商角徵羽');
+      setTimeout(function () {
+        notes([81, 79, 76, 74, 72]);
+        toasts('🐦 它跟着哼回来了');
+        floatTxt('♪ ♫', 26, '#B077C9');
+      }, 1300);
+    };
+
+    var b2 = btn('💤 让它打个盹');
+    b2.onclick = function () {
+      toasts('💤 它睡着了…');
+      floatTxt('Z z z', 24, '#8A8FA8');
+      setTimeout(function () { floatTxt('Z z z', 18, '#8A8FA8'); }, 700);
+      setTimeout(function () { toasts('🐦 它醒了，抖了抖羽毛'); }, 3200);
+    };
+
+    var b3 = btn('🎁 送它一片叶子');
+    b3.onclick = function () {
+      floatTxt('🍃', 26, '#7BB36A');
+      notes([74, 76]);
+      toasts('🎁 它叼住叶子，很开心');
+    };
+
+    wrap.appendChild(b1); wrap.appendChild(b2); wrap.appendChild(b3);
+    if (anchor && anchor.parentElement) anchor.parentElement.insertBefore(wrap, anchor.nextSibling);
+    else dlg.appendChild(wrap);
+  }
+
+  setInterval(inject, 500);
+  try { new MutationObserver(inject).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
+})();
+
+</script>
+
+<script>
+/* ===== SHILV_BIRD_ANIM · 鸟本体跟着互动动起来 ===== */
+(function () {
+  if (window.__SL_BANIM__) return;
+  window.__SL_BANIM__ = 1;
+
+  var act = { name: '', until: 0 };
+  var base = null, birdRef = null;
+
+  function findBird() {
+    var ses = window.__SHILV_SESSION__;
+    if (!ses || !ses.cageGroup) return null;
+    if (birdRef && birdRef.parent) return birdRef;
+    /* 鸟是球体拼的（身体/头），笼子栏杆是圆柱 —— 按几何类型找 */
+    var best = null, bestScore = -1;
+    ses.cageGroup.traverse(function (o) {
+      if (!o.isMesh || !o.geometry) return;
+      var t = (o.geometry.type || '');
+      if (t.indexOf('Sphere') < 0) return;
+      var sc = (o.scale && o.scale.x) ? o.scale.x : 1;
+      if (sc > bestScore) { bestScore = sc; best = o; }
+    });
+    /* 找到的是身体，取它的父级作为整体 */
+    birdRef = (best && best.parent) ? best.parent : best;
+    return birdRef;
+  }
+
+  function play(name) {
+    act.name = name;
+    act.until = performance.now() + (name === 'sleep' ? 3400 : name === 'teach' ? 2600 : 1600);
+  }
+
+  function loop() {
+    var b = findBird();
+    if (b) {
+      if (base === null || b.userData.__animBase !== true) {
+        base = { y: b.position.y, ry: b.rotation.y, rx: b.rotation.x, s: b.scale.x };
+        b.userData.__animBase = true;
+      }
+      var t = performance.now(), on = t < act.until;
+      var n = act.name;
+
+      if (on) {
+        if (n === 'sing') {
+          b.position.y = base.y + Math.abs(Math.sin(t / 120)) * 0.028;
+        } else if (n === 'feed') {
+          b.rotation.x = base.rx + Math.sin(t / 110) * 0.22;     // 啄食
+          b.position.y = base.y - 0.012;
+        } else if (n === 'pet') {
+          b.rotation.y = base.ry + (t % 1600) / 1600 * Math.PI * 2; // 转一圈
+          b.position.y = base.y + Math.sin(t / 220) * 0.01;
+        } else if (n === 'teach') {
+          b.rotation.x = base.rx + Math.sin(t / 260) * 0.1;      // 点头
+          b.position.y = base.y + Math.abs(Math.sin(t / 260)) * 0.015;
+        } else if (n === 'sleep') {
+          b.rotation.z = 0.16;                      // 歪头睡
+          b.position.y = base.y - 0.02 + Math.sin(t / 900) * 0.005; // 呼吸
+          b.scale.setScalar(base.s * (1 + Math.sin(t / 900) * 0.015));
+        } else if (n === 'leaf') {
+          b.position.y = base.y + Math.abs(Math.sin(t / 150)) * 0.03;
+          b.rotation.z = Math.sin(t / 150) * 0.09;
+        }
+      }
+      /* 无论什么动作，位置都夹在笼内 */
+      if (b.position.x > 0.22) b.position.x = 0.22;
+      if (b.position.x < -0.22) b.position.x = -0.22;
+      if (b.position.z > 0.22) b.position.z = 0.22;
+      if (b.position.z < -0.22) b.position.z = -0.22;
+      if (!on) {
+        b.position.y += (base.y - b.position.y) * 0.15;
+        b.rotation.x += (base.rx - b.rotation.x) * 0.15;
+        b.rotation.z += (0 - b.rotation.z) * 0.15;
+        b.scale.setScalar(base.s + (base.s - b.scale.x) * 0);
+        if (n) { b.rotation.y += (base.ry - b.rotation.y) * 0.08; }
+        if (!on && n) { act.name = ''; }
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* 按按钮文字触发对应动作 */
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    while (el && el !== document.body) {
+      var txt = (el.textContent || '').replace(/\s/g, '');
+      if (txt.length < 24) {
+        if (txt.indexOf('让它唱') >= 0) return play('sing');
+        if (txt.indexOf('喂食') >= 0) return play('feed');
+        if (txt.indexOf('摸摸它') >= 0) return play('pet');
+        if (txt.indexOf('教它哼') >= 0) return play('teach');
+        if (txt.indexOf('打个盹') >= 0) return play('sleep');
+        if (txt.indexOf('送它一片叶子') >= 0) return play('leaf');
+      }
+      el = el.parentElement;
+    }
+  }, true);
+
+  loop();
+  window.__SL_BIRD_ACT__ = play;
+})();
+
+</script>
+
+<script>
+/* ===== SHILV_KS_FAB · 首页浮动的「看山指路」圆按钮 ===== */
+(function () {
+  if (window.__SL_FAB__) return;
+  window.__SL_FAB__ = 1;
+
+  function imgSrc() {
+    return window.__YHW_KS__ || window.__SHILV_KS_IMG__ ||
+      window.__SHILV_KEEPER_IMG__ || '';
+  }
+
+  function clickText(kw, maxLen) {
+    var all = document.querySelectorAll('button,a,[role="menuitem"],div,span');
+    for (var i = 0; i < all.length; i++) {
+      var t = (all[i].textContent || '').replace(/\s/g, '');
+      if (t.length <= (maxLen || 12) && t.indexOf(kw) >= 0) {
+        try { all[i].click(); return true; } catch (e) { }
+      }
+    }
+    return false;
+  }
+
+  function openGuide() {
+    if (clickText('看山带路')) return;
+    /* 先展开「更多」，再点 */
+    if (clickText('更多')) {
+      setTimeout(function () { clickText('看山带路'); }, 260);
+    }
+  }
+
+  function mount() {
+    if (document.getElementById('sl-ks-fab')) return;
+    if (!document.body) return;
+
+    var b = document.createElement('button');
+    b.id = 'sl-ks-fab';
+    b.type = 'button';
+    b.setAttribute('aria-label', '看山指路');
+
+    var src = imgSrc();
+    if (src) {
+      var im = document.createElement('img');
+      im.src = src;
+      im.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%';
+      b.appendChild(im);
+    } else {
+      b.textContent = '🦊';
+      b.style.fontSize = '22px';
+    }
+
+    var tip = document.createElement('span');
+    tip.className = 'sl-ks-fab-tip';
+    tip.textContent = '看山指路';
+
+    var wrap = document.createElement('div');
+    wrap.id = 'sl-ks-fab-wrap';
+    wrap.appendChild(b);
+    wrap.appendChild(tip);
+    document.body.appendChild(wrap);
+
+    b.onclick = function (ev) { ev.stopPropagation(); openGuide(); };
+  }
+
+  var css = document.createElement('style');
+  css.textContent =
+    '#sl-ks-fab-wrap{position:fixed;left:22px;bottom:96px;z-index:99955;display:flex;align-items:center;gap:10px}' +
+    '#sl-ks-fab{width:56px;height:56px;border-radius:50%;border:2px solid #fff;cursor:pointer;' +
+    'background:linear-gradient(135deg,#FFFDF8,#F1ECF9);' +
+    'box-shadow:0 10px 26px rgba(61,58,53,.22);padding:0;overflow:hidden;' +
+    'transition:transform .18s ease, box-shadow .18s ease;color:#5C4586}' +
+    '#sl-ks-fab:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 32px rgba(61,58,53,.3)}' +
+    '#sl-ks-fab-wrap .sl-ks-fab-tip{padding:5px 11px;border-radius:999px;background:rgba(61,58,53,.9);' +
+    'color:#fff;font-size:12px;font-family:inherit;white-space:nowrap;opacity:0;transform:translateX(-6px);' +
+    'transition:opacity .18s ease,transform .18s ease;pointer-events:none}' +
+    '#sl-ks-fab-wrap:hover .sl-ks-fab-tip{opacity:1;transform:translateX(0)}';
+  document.head.appendChild(css);
+
+  setInterval(mount, 800);
+  mount();
+})();
+
+</script>
+
+<script>
+/* ===== SHILV_WALLET_TOPUP · 首次进新版：把音符补到 200（只做一次） ===== */
+(function(){
+  var KEY='sl_econ_v1', FLAG='sl_topup_200_v1';
+  try{
+    if(localStorage.getItem(FLAG)) return;
+    var d=JSON.parse(localStorage.getItem(KEY)||'{}')||{};
+    var cur=(typeof d.notes==='number')? d.notes : 0;
+    if(cur < 200){
+      d.notes = 200;
+      if(!Array.isArray(d.log)) d.log=[];
+      d.log.push({t:Date.now(), n: 200-cur, why:'初始音符补足'});
+      localStorage.setItem(KEY, JSON.stringify(d));
+      console.log('[WALLET] 音符已补到 200');
+    }
+    localStorage.setItem(FLAG,'1');
+  }catch(e){}
+})();
+</script>
+
+<script>
+/* ===== SHILV_GUIDE_PLUS · 给「看山带路」补上进阶玩法清单 ===== */
+(function () {
+  if (window.__SL_GP__) return;
+  window.__SL_GP__ = 1;
+
+  var ITEMS = [
+    ['✍️ 写一句', '把一句话变成旋律，再开成一朵花', '写一句'],
+    ['🌸 养一朵花', '浇水、施肥、听它唱，熟了收进集花册', '我的院子'],
+    ['🏪 花鸟市场', '用音符买鸟、卖花、加工花', '花鸟市场'],
+    ['🎼 合奏一曲', '和好友各谱一句，合成一首曲子', '进去合奏'],
+    ['🪶 逗逗鸟', '进院子点笼子，唱、喂、摸、教它哼', '我的院子'],
+    ['🎹 调素琴', '一个人弹五声琴，弹完存成花', '调素琴']
+  ];
+
+  function clickText(kw, maxLen) {
+    var all = document.querySelectorAll('button,a,[role="menuitem"],div,span');
+    for (var i = 0; i < all.length; i++) {
+      var t = (all[i].textContent || '').replace(/\s/g, '');
+      if (t.length <= (maxLen || 10) && t.indexOf(kw) >= 0) {
+        try { all[i].click(); return true; } catch (e) { }
+      }
+    }
+    return false;
+  }
+
+  function findGuide() {
+    var all = document.querySelectorAll('dialog,[role="dialog"],div');
+    for (var i = 0; i < all.length; i++) {
+      var t = (all[i].innerText || '');
+      if (t.indexOf('看山带路') >= 0 && t.length > 60 && t.length < 4000) return all[i];
+    }
+    return null;
+  }
+
+  function inject() {
+    var box = findGuide();
+    if (!box || box.querySelector('[data-sl-gp]')) return;
+
+    var sec = document.createElement('div');
+    sec.setAttribute('data-sl-gp', '1');
+    sec.style.cssText = 'margin-top:14px;border-top:1px dashed rgba(139,111,191,.3);padding-top:12px';
+
+    var h = document.createElement('div');
+    h.textContent = '进阶玩法（点一下直接去）';
+    h.style.cssText = 'font-size:12.5px;font-weight:700;color:#5C4586;margin-bottom:8px';
+    sec.appendChild(h);
+
+    ITEMS.forEach(function (it) {
+      var row = document.createElement('button');
+      row.type = 'button';
+      row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;text-align:left;' +
+        'margin-bottom:7px;padding:9px 11px;border-radius:12px;border:1px solid rgba(139,111,191,.22);' +
+        'background:#fff;color:#3D3A35;font-family:inherit;font-size:12.5px;cursor:pointer';
+      row.innerHTML = '<span style="flex:1"><b>' + it[0] + '</b>' +
+        '<div style="font-size:11px;color:#8A7FA6;margin-top:2px">' + it[1] + '</div></span>' +
+        '<span style="color:#8B6FBF;font-weight:700">去 ›</span>';
+      row.onclick = function (ev) {
+        ev.stopPropagation();
+        var ok = clickText(it[2], 12);
+        if (!ok) {
+          clickText('更多', 6);
+          setTimeout(function () { clickText(it[2], 12); }, 260);
+        }
+      };
+      sec.appendChild(row);
+    });
+
+    box.appendChild(sec);
+  }
+
+  setInterval(inject, 600);
+  try { new MutationObserver(inject).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
 })();
 
 </script>
