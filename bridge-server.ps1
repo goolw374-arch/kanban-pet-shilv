@@ -283,7 +283,7 @@ function Handle-Request($req) {
   }
 
   if ($path -eq '/api/health') {
-    return @{ status = 200; type = 'application/json'; body = (Json-Bytes @{ ok = $true; rev = [int]$script:Store.rev; port = $script:Port }) }
+    return @{ status = 200; type = 'application/json'; body = (Json-Bytes @{ ok = $true; rev = [int]$script:Store.rev; port = $script:Port; pid = $PID; parent = $ParentPid }) }
   }
   if ($path -eq '/api/store') {
     return @{ status = 200; type = 'application/json'; body = (Json-Bytes @{ rev = [int]$script:Store.rev; keys = $script:Store.keys }) }

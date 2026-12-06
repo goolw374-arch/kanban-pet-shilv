@@ -65,12 +65,32 @@ function Start-Bridge {
   if (-not $cfg.autoStart) { $script:BridgeDown = $true; Write-BridgeLog 'autoStart=false，跳过'; return }
   $port = [int]$cfg.port
   if (Test-BridgeHealth $port) {
-    $script:BridgePort = $port
-    $script:BridgeDown = $false
-    Write-BridgeLog "复用已在运行的服务 端口 $port"
-    Sync-FlowersFromBridge
-    Start-BridgeTimer
-    return
+    # 只复用「自己的子进程」；上一个桌宠残留的服务会自杀，不能当真
+    $mine = $false
+    $hpid = 0
+    try {
+      $h = (New-Object System.Net.WebClient).DownloadString("http://127.0.0.1:$port/api/health") | ConvertFrom-Json
+      $hpid = [int]$h.pid
+    } catch { }
+    if ($hpid -gt 0) {
+      try {
+        $wp = Get-CimInstance Win32_Process -Filter ("ProcessId=" + $hpid) -ErrorAction Stop
+        $mine = ([int]$wp.ParentProcessId -eq $PID)
+      } catch { }
+    }
+    if ($mine) {
+      $script:BridgePort = $port
+      $script:BridgeDown = $false
+      Write-BridgeLog "复用已在运行的服务 端口 $port"
+      Sync-FlowersFromBridge
+      Start-BridgeTimer
+      return
+    }
+    if ($hpid -gt 0) {
+      Write-BridgeLog ("端口 " + $port + " 上的服务 pid=" + $hpid + " 不是本进程的子进程，重启它")
+      try { Stop-Process -Id $hpid -Force -ErrorAction SilentlyContinue } catch { }
+      Start-Sleep -Milliseconds 500
+    }
   }
   $server = Join-Path $root 'bridge-server.ps1'
   if (-not (Test-Path -LiteralPath $server)) { $script:BridgeDown = $true; Write-BridgeLog '缺少 bridge-server.ps1'; return }
@@ -126,8 +146,14 @@ function Start-BridgeTimer {
       Sync-FlowersFromBridge
       if ($script:BridgePort -le 0) { return }
       if (-not (Test-BridgeHealth $script:BridgePort)) {
+        if (-not $script:BridgeDown) { Write-BridgeLog '服务失联，暂停同步' }
         $script:BridgeDown = $true
-        Write-BridgeLog '服务失联，暂停同步'
+        $nowMs = [Environment]::TickCount
+        if (($nowMs - [int]$script:BridgeReviveAt) -gt 12000) {
+          $script:BridgeReviveAt = $nowMs
+          Write-BridgeLog '服务失联，尝试重启'
+          try { Start-Bridge } catch { Write-BridgeLog ("重启服务失败: " + $_.Exception.Message) }
+        }
       } else {
         $script:BridgeDown = $false
       }
